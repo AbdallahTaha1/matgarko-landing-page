@@ -24,9 +24,17 @@ export interface MediaBuyerAsk {
   outcome: "waiting" | "agreed" | "not_agreed" | "no_reply"; rating?: number | null;
 }
 /** What the platform shows merchants about this buyer: stores that agreed, and the rating once three have rated. */
-export interface MediaBuyerStanding { workedWith: number; rating?: number | null; ratings: number }
+export interface MediaBuyerStanding {
+  workedWith: number; rating?: number | null; ratings: number;
+  /** What merchants read on the profile: orders from ads and links in the stores that added this buyer. */
+  linkedStores?: number; linkedOrders?: number; linkedDelivered?: number;
+}
 /** «متاجري»: a store that let this buyer into its dashboard as a marketer. */
-export interface MediaBuyerStore { id: number; store: string; storeUrl: string; since: string }
+export interface MediaBuyerStore {
+  id: number; store: string; storeUrl: string; since: string;
+  /** The store's orders since then that a link naming its source brought, and how many were received. */
+  orders?: number; deliveredOrders?: number;
+}
 /** The dashboard's read. An older server sends the profile alone. */
 export interface MediaBuyerAccount {
   profile: MediaBuyerProfile; standing?: MediaBuyerStanding; requests?: MediaBuyerAsk[]; stores?: MediaBuyerStore[];

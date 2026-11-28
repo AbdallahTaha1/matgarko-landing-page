@@ -215,7 +215,7 @@ test('the dashboard lists the merchants who got in touch and what the platform s
   const profile = { ...emptyProfile(), photoUrl: `data:image/png;base64,${png.toString('base64')}`, city: 'القاهرة', headline: 'ميديا باير لمتاجر الملابس', platforms: ['meta'], specialties: ['fashion'], monthlyFee: 5000, missing: [], percent: 70, visible: true };
   await mockApi(page, profile, {
     directoryOpen: true,
-    standing: { workedWith: 2, rating: null, ratings: 1 },
+    standing: { workedWith: 2, rating: null, ratings: 1, linkedStores: 2, linkedOrders: 240, linkedDelivered: 180 },
     requests: [
       { store: 'متجر النور', storeUrl: 'https://alnoor.matgarko.com', service: 'إعلانك الأول', on: '2026-11-28', outcome: 'waiting', rating: null },
       { store: 'كيوت كيدز', storeUrl: 'https://cute-kids.matgarko.com', service: null, on: '2026-11-20', outcome: 'agreed', rating: 5 },
@@ -229,6 +229,7 @@ test('the dashboard lists the merchants who got in touch and what the platform s
   const asks = page.locator('[data-slot="asks"]');
   await expect(asks.getByRole('heading', { name: 'تجار تواصلوا معاك' })).toBeVisible();
   await expect(asks).toContainText('اشتغلت مع 2 من تجار متجركو');
+  await expect(asks.locator('[data-slot="brought"]')).toContainText('240 طلب من الإعلانات واللينكات (180 اتسلّموا) في 2 متجر ضافك');
   // One rating is not an average yet.
   await expect(asks).not.toContainText('تقييمك');
   const rows = asks.getByRole('listitem');
@@ -260,7 +261,7 @@ test('«متاجري» opens a store that added the buyer, in a new tab, by a on
   await context.route(/^https:\/\/alnoor\.matgarko\.com\//, route => route.fulfill({ contentType: 'text/html', body: '<title>store</title>' }));
   const { sent } = await mockApi(page, emptyProfile(), {
     stores: [
-      { id: 7, store: 'متجر النور', storeUrl: 'https://alnoor.matgarko.com', since: '2026-11-28' },
+      { id: 7, store: 'متجر النور', storeUrl: 'https://alnoor.matgarko.com', since: '2026-11-28', orders: 40, deliveredOrders: 31 },
       { id: 8, store: 'كيوت كيدز', storeUrl: 'https://cute-kids.matgarko.com', since: '2026-11-20' },
     ],
   });
@@ -270,6 +271,8 @@ test('«متاجري» opens a store that added the buyer, in a new tab, by a on
   await expect(stores.getByRole('heading', { name: 'متاجري' })).toBeVisible();
   const rows = stores.getByRole('listitem');
   await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0)).toContainText('40 طلب من الإعلانات واللينكات من يومها، اتسلّم منهم 31.');
+  await expect(rows.nth(1)).not.toContainText('من يومها');
   const [tab] = await Promise.all([
     page.waitForEvent('popup'),
     rows.nth(0).getByRole('button', { name: 'افتح لوحة المتجر' }).click(),

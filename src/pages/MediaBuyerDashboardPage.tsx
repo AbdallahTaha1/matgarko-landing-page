@@ -189,6 +189,9 @@ function Stores({ stores, onError }: { stores: MediaBuyerStore[]; onError: (caug
             <div className="min-w-0">
               <span className="font-bold text-gray-900">{store.store}</span>
               <span className="text-gray-500"> · من <span dir="ltr">{store.since}</span></span>
+              {(store.orders ?? 0) > 0 && (
+                <p className="text-gray-600">{store.orders} طلب من الإعلانات واللينكات من يومها، اتسلّم منهم {store.deliveredOrders ?? 0}.</p>
+              )}
             </div>
             <button type="button" disabled={opening != null} onClick={() => void open(store)}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-emerald-700 px-4 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-60">
@@ -204,7 +207,7 @@ function Stores({ stores, onError }: { stores: MediaBuyerStore[]; onError: (caug
 
 /** Merchants who opened this buyer's WhatsApp from their dashboard, and what the platform shows for it. */
 function Asks({ standing, requests }: { standing?: MediaBuyerStanding; requests: MediaBuyerAsk[] }) {
-  if (requests.length === 0 && !standing?.workedWith) return null;
+  if (requests.length === 0 && !standing?.workedWith && !standing?.linkedOrders) return null;
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-4" data-slot="asks">
       <h2 className="text-base font-extrabold text-gray-950 font-heading">تجار تواصلوا معاك</h2>
@@ -213,6 +216,11 @@ function Asks({ standing, requests }: { standing?: MediaBuyerStanding; requests:
           <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
           اشتغلت مع {standing.workedWith} من تجار متجركو
           {standing.rating != null && <span className="font-normal">· تقييمك <span dir="ltr">{standing.rating}</span> من 5</span>}
+        </p>
+      )}
+      {standing && (standing.linkedOrders ?? 0) > 0 && (
+        <p className="mt-2 text-sm leading-6 text-gray-700" data-slot="brought">
+          التاجر بيشوف في بروفايلك: <strong>{standing.linkedOrders} طلب من الإعلانات واللينكات ({standing.linkedDelivered ?? 0} اتسلّموا) في {standing.linkedStores} متجر ضافك</strong>. ده بيتحسب من متاجر بتبيع فعلًا، ومن يوم ما كل متجر ضافك.
         </p>
       )}
       <ul className="mt-3 divide-y divide-gray-100">
