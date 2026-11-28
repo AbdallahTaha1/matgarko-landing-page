@@ -50,6 +50,8 @@ async function mockApi(page: Page, profile = emptyProfile(), account: Record<str
     if (path === '/password/reset') return json(200, { session: 'session-1', profile });
     if (path === '/login') return request.postDataJSON().password === 'A-safe-password-1' ? json(200, { session: 'session-1', profile }) : json(401, { code: 'InvalidLogin' });
     if (path === '/logout') return json(200, { signedOut: true });
+    if (signedIn && path === '/me/stores/7/open') return json(200, { url: 'https://alnoor.matgarko.com/marketer/enter?token=one-use' });
+    if (signedIn && /^\/me\/stores\/\d+\/open$/.test(path)) return json(404, { code: 'StoreNotFound' });
     if (!signedIn) return json(401, { code: 'SignedOut' });
     if (path === '/me' && request.method() === 'POST') {
       Object.assign(profile, request.postDataJSON());
@@ -249,5 +251,36 @@ test('with nobody in touch yet, and an older server, the dashboard shows no list
   await page.goto('/media-buyers/dashboard');
   await expect(page.getByRole('heading', { level: 1, name: 'لوحة الميديا باير' })).toBeVisible();
   await expect(page.locator('[data-slot="asks"]')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('«متاجري» opens a store that added the buyer, in a new tab, by a one-use address', async ({ page, context }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const errors = await quiet(page);
+  await context.route(/^https:\/\/alnoor\.matgarko\.com\//, route => route.fulfill({ contentType: 'text/html', body: '<title>store</title>' }));
+  const { sent } = await mockApi(page, emptyProfile(), {
+    stores: [
+      { id: 7, store: 'متجر النور', storeUrl: 'https://alnoor.matgarko.com', since: '2026-11-28' },
+      { id: 8, store: 'كيوت كيدز', storeUrl: 'https://cute-kids.matgarko.com', since: '2026-11-20' },
+    ],
+  });
+  await page.addInitScript(() => localStorage.setItem('matgarko-media-buyer-session', 'session-1'));
+  await page.goto('/media-buyers/dashboard');
+  const stores = page.locator('[data-slot="stores"]');
+  await expect(stores.getByRole('heading', { name: 'متاجري' })).toBeVisible();
+  const rows = stores.getByRole('listitem');
+  await expect(rows).toHaveCount(2);
+  const [tab] = await Promise.all([
+    page.waitForEvent('popup'),
+    rows.nth(0).getByRole('button', { name: 'افتح لوحة المتجر' }).click(),
+  ]);
+  await tab.waitForURL('https://alnoor.matgarko.com/marketer/enter?token=one-use');
+  expect(sent.find(call => call.path === '/me/stores/7/open')?.session).toBe('session-1');
+  await tab.close();
+
+  // The store took the access back since the page loaded: it says so, and no tab is left open.
+  await rows.nth(1).getByRole('button', { name: 'افتح لوحة المتجر' }).click();
+  await expect(page.getByRole('alert')).toContainText('ممكن التاجر شال دخولك');
+  await noSidewaysScroll(page);
   expect(errors).toEqual([]);
 });

@@ -6,7 +6,7 @@ import { phoneCountries } from "@/lib/phone";
 import { mbFieldClass, mbHintClass, mbInputClass, mbLabelClass } from "@/lib/mediaBuyerUi";
 import {
   getSession, mediaBuyerApi, mediaBuyerError, shrinkPhoto,
-  type MediaBuyerAccount, type MediaBuyerAsk, type MediaBuyerProfile, type MediaBuyerProfileInput, type MediaBuyerStanding,
+  type MediaBuyerAccount, type MediaBuyerAsk, type MediaBuyerProfile, type MediaBuyerProfileInput, type MediaBuyerStanding, type MediaBuyerStore,
 } from "@/lib/mediaBuyerApi";
 import {
   DIRECTORY_OPEN, currencies, currencyFor, currencyNames, missingLabels, platforms, pricingMethods, serviceSuggestions, specialties,
@@ -156,6 +156,51 @@ const askOutcome: Record<MediaBuyerAsk["outcome"], { text: string; tone: string 
   not_agreed: { text: "ما اتفقتوش", tone: "bg-gray-100 text-gray-700" },
   no_reply: { text: "التاجر قال إنك ما رديتش", tone: "bg-red-100 text-red-800" },
 };
+
+/**
+ * «متاجري»: the stores that added this buyer («أضفه لمتجرك»). Each opens in a new tab, signed in as the
+ * store's marketer by an address that works once; the tab is opened at the tap, before the answer, since a
+ * phone's browser refuses a window opened after the wait.
+ */
+function Stores({ stores, onError }: { stores: MediaBuyerStore[]; onError: (caught: unknown) => void }) {
+  const [opening, setOpening] = useState<number | null>(null);
+  if (stores.length === 0) return null;
+  const open = async (store: MediaBuyerStore) => {
+    if (opening != null) return;
+    const tab = window.open("", "_blank");
+    setOpening(store.id);
+    try {
+      const { url } = await mediaBuyerApi.openStore(store.id);
+      if (tab) tab.location.href = url; else window.location.href = url;
+    } catch (caught) {
+      tab?.close();
+      onError(caught);
+    } finally {
+      setOpening(null);
+    }
+  };
+  return (
+    <div className="rounded-xl border border-gray-200 bg-white p-4" data-slot="stores">
+      <h2 className="text-base font-extrabold text-gray-950 font-heading">متاجري</h2>
+      <p className={mbHintClass}>متاجر ضافتك مسوّق عندها. بتشوف أرقام المتجر ومصادر الطلبات وروابط الإعلان، وبتظبط البيكسل. التاجر يقدر يشيل دخولك في أي وقت.</p>
+      <ul className="mt-2 divide-y divide-gray-100">
+        {stores.map((store) => (
+          <li key={store.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2.5 text-sm">
+            <div className="min-w-0">
+              <span className="font-bold text-gray-900">{store.store}</span>
+              <span className="text-gray-500"> · من <span dir="ltr">{store.since}</span></span>
+            </div>
+            <button type="button" disabled={opening != null} onClick={() => void open(store)}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-emerald-700 px-4 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-60">
+              {opening === store.id && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+              افتح لوحة المتجر
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 /** Merchants who opened this buyer's WhatsApp from their dashboard, and what the platform shows for it. */
 function Asks({ standing, requests }: { standing?: MediaBuyerStanding; requests: MediaBuyerAsk[] }) {
@@ -326,6 +371,7 @@ export function MediaBuyerDashboardPage() {
         <div ref={top} className="mt-5 scroll-mt-24 space-y-3">
           {notice && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm leading-6 text-emerald-800">{notice}</p>}
           <Status profile={profile} open={account?.directoryOpen ?? DIRECTORY_OPEN} />
+          <Stores stores={account?.stores ?? []} onError={(caught) => fail(signedOut(caught).text)} />
           <Asks standing={account?.standing} requests={account?.requests ?? []} />
           <div className="rounded-xl border border-gray-200 bg-white p-4">
             <div className="flex items-center justify-between text-sm font-bold text-gray-800">

@@ -25,9 +25,11 @@ export interface MediaBuyerAsk {
 }
 /** What the platform shows merchants about this buyer: stores that agreed, and the rating once three have rated. */
 export interface MediaBuyerStanding { workedWith: number; rating?: number | null; ratings: number }
+/** «متاجري»: a store that let this buyer into its dashboard as a marketer. */
+export interface MediaBuyerStore { id: number; store: string; storeUrl: string; since: string }
 /** The dashboard's read. An older server sends the profile alone. */
 export interface MediaBuyerAccount {
-  profile: MediaBuyerProfile; standing?: MediaBuyerStanding; requests?: MediaBuyerAsk[];
+  profile: MediaBuyerProfile; standing?: MediaBuyerStanding; requests?: MediaBuyerAsk[]; stores?: MediaBuyerStore[];
   /** Whether merchants see the page of media buyers yet. */
   directoryOpen?: boolean;
 }
@@ -94,6 +96,8 @@ export const mediaBuyerApi = {
   forgotPassword: (phone: string) => request<Awaiting>("/password/forgot", { data: { phone } }),
   resetPassword: (token: string, code: string, password: string) => request<SignedIn>("/password/reset", { token, data: { code, password } }).then(keep),
   account: () => request<MediaBuyerAccount>("/me", { signedIn: true, get: true }),
+  /** A one-use address, good for two minutes, that signs this browser into that store as its marketer. */
+  openStore: (id: number) => request<{ url: string }>(`/me/stores/${id}/open`, { signedIn: true }),
   save: (data: MediaBuyerProfileInput) => request<{ profile: MediaBuyerProfile }>("/me", { signedIn: true, data }).then((result) => result.profile),
   setPhoto: (file: Blob) => request<{ profile: MediaBuyerProfile }>("/me/photo", { signedIn: true, file }).then((result) => result.profile),
   addWorkPhoto: (file: Blob) => request<{ profile: MediaBuyerProfile }>("/me/work-photos", { signedIn: true, file }).then((result) => result.profile),
@@ -137,6 +141,7 @@ const messages: Record<string, string> = {
   ImageInvalid: "الصورة لازم تكون JPG أو PNG أو WebP، وأقل من 2 ميجا.",
   TooManyPhotos: "أقصى عدد 3 صور. احذف واحدة الأول.",
   SignedOut: "جلستك انتهت. ادخل تاني.",
+  StoreNotFound: "المتجر ده مش متاح ليك دلوقتي. ممكن التاجر شال دخولك.",
   rate_limited: "محاولات كتير. استنى شوية وجرّب تاني.",
   NetworkError: "مقدرناش نوصل للخدمة. جرّب تاني بعد لحظات.",
   RequestTimeout: "الخدمة أخدت وقت أطول من المتوقع. جرّب تاني.",
