@@ -5,7 +5,7 @@ export const signupApiBase = base;
 export interface SignupModel {
   storeName: string; subdomain: string; email: string; phone: string;
   password: string; confirmPassword: string; acceptTerms: boolean; acquisition?: Acquisition; discoverySource?: string;
-  /** The country the store starts in (prices in its currency, deliveries inside it): the page's country version, never asked for. */
+  /** The country the store sells in (prices in its currency, deliveries inside it), apart from the owner's phone. */
   country?: string;
   meta?: { sourceUrl: string; fbp?: string; fbc?: string };
   /** The subdomain of the store whose invitation link («ادعُ تاجر») brought the visitor. */

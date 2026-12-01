@@ -49,11 +49,7 @@ const messages: Record<string, [string, string]> = {
   InvalidResponse: ['حصل خطأ في الخدمة. حاول تاني.', 'The service returned an unexpected response. Please retry.'],
 };
 
-/**
- * `country` is the country version the page belongs to (/ar-sa/register): it preselects the phone's calling code,
- * and the store starts in it, with its currency. The form asks for no store country: a store starts in Egypt
- * anywhere else, and the merchant changes it from the dashboard's «اللغة والعملة».
- */
+/** `country` preselects the store's country and the phone's, for the signup page of a country version (/ar-sa/register). */
 export default function RegisterPage({ country = 'EG' }: { country?: CountryCode } = {}) {
   const english = isEnglishPath(useLocation().pathname);
   const t = (ar: string, en: string) => english ? en : ar;
@@ -343,6 +339,13 @@ export default function RegisterPage({ country = 'EG' }: { country?: CountryCode
                   <p className="mt-1 text-xs leading-5 text-gray-600">{t('ده الرابط اللي هتبعته لعملائك عشان يفتحوا متجرك.', 'Share this link with customers so they can visit your store.')}</p>
                 </div>
               </div>
+            </div>
+            {/* The store's country, apart from the owner's phone: many Egyptian merchants sign up with a Gulf number. */}
+            <div>
+              <label className="block text-sm font-bold text-gray-700" htmlFor="storeCountry">{t('بلد المتجر', 'Store country')}<select id="storeCountry" name="storeCountry" value={form.country || 'EG'} onChange={event => setForm(value => ({ ...value, country: event.target.value }))} className={inputClass} aria-describedby="storeCountry-hint">
+                {phoneCountries.map(country => <option key={country.code} value={country.code}>{t(country.ar, country.en)}</option>)}
+              </select></label>
+              <p id="storeCountry-hint" className={hintClass}>{t('البلد اللي بتبيع وتوصّل فيه: الأسعار هتبقى بعملته. مش لازم يكون بلد رقم موبايلك.', 'Where you sell and deliver: prices will be in its currency. It need not be your phone number’s country.')}</p>
             </div>
             <button type="submit" disabled={!available || !config?.enabled} className="btn btn-primary w-full disabled:opacity-50">{t('التالي', 'Continue')}</button>
           </>}
