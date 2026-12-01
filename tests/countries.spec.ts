@@ -34,12 +34,32 @@ test('the Saudi home page shows dollar prices with riyals, stays inside the Saud
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test('signing up from a country page preselects that country', async ({ page }) => {
-  await page.goto('/ar-ae/register');
-  await expect(page.locator('#storeCountry')).toHaveValue('AE');
-  await page.goto('/register');
-  await expect(page.locator('#storeCountry')).toHaveValue('EG');
-});
+for (const [path, country, phone] of [['/ar-ae/register', 'AE', '0501234567'], ['/register', 'EG', '01012345678']]) {
+  test(`signup asks for no store country: ${path} starts the store in ${country}`, async ({ page }) => {
+    const sent: Record<string, unknown>[] = [];
+    await page.addInitScript(() => localStorage.setItem('matgarko-consent', 'declined'));
+    await page.route('**/api/signup/v1/**', route => {
+      const action = new URL(route.request().url()).pathname.split('/').pop();
+      if (action === 'config') return route.fulfill({ json: { enabled: true, baseDomain: 'matgarko.com' } });
+      if (action === 'registrations') {
+        sent.push(route.request().postDataJSON());
+        return route.fulfill({ status: 202, json: { token: '02c9185d-4208-4a64-804f-f38f0c0de641', state: 'verification', retryAfterSeconds: 60 } });
+      }
+      return route.fulfill({ json: { available: true, code: 'Ok', state: 'verification', retryAfterSeconds: 60 } });
+    });
+    await page.goto(path);
+    await page.locator('#subdomain').fill('testshop');
+    await page.locator('#storeName').fill('Test shop');
+    await expect(page.locator('#storeCountry')).toHaveCount(0);
+    await page.locator('form button[type="submit"]').click();
+    await expect(page.locator('#phoneCountry')).toHaveValue(country);
+    await page.locator('#email').fill('owner@example.com');
+    await page.locator('#phone').fill(phone);
+    await page.locator('#password').fill('A-safe-password-123');
+    await page.locator('form button[type="submit"]').click();
+    await expect.poll(() => sent.at(-1)?.country).toBe(country);
+  });
+}
 
 test('the answers page and the Saudi Salla comparison render one heading each', async ({ page }) => {
   await page.goto('/answers');
