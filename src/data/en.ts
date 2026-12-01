@@ -102,7 +102,7 @@ export const englishFaqs = [
   {
     question: "Can I use my own domain, like mystore.com?",
     answer:
-      "Yes, on every plan. In the dashboard, go to Settings, then Domain, type your domain, add the two DNS records shown at your domain company, and press «Check now». Once it's ready, make it your store's address in one tap; your old link keeps redirecting to it. Our support team helps on WhatsApp if you need it.",
+      "Yes, on every plan. In the dashboard, go to Add-ons, then Your own domain, add it, type your domain, add the two DNS records shown at your domain company, and press «Check now». Once it's ready, make it your store's address in one tap; your old link keeps redirecting to it. Our support team helps on WhatsApp if you need it.",
   },
   {
     question: "Are the core tools available on Starter?",

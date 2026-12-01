@@ -323,10 +323,10 @@ export const learnGuides: LearnGuide[] = [
     icon: "globe",
     readingTime: "4 دقائق",
     publishDate: "2026-10-28",
-    where: "لوحة التحكم ← الإعدادات ← الدومين",
+    where: "لوحة التحكم ← الإضافات ← الدومين الخاص",
     keywords: ["دومين", "نطاق", "domain", "ربط الدومين", "GoDaddy", "Namecheap", "Cloudflare", "DNS"],
     content: [
-      { type: "p", text: "متجرك بيبدأ على رابط مجاني زي ahmedstore.matgarko.com. لو عندك دومين خاص، تقدر تربطه بنفسك على كل الباقات من «الإعدادات» ← «الدومين». لو لسه ما اشتريتش دومين، اشتريه الأول من أي شركة دومينات (GoDaddy أو Namecheap أو غيرهم)." },
+      { type: "p", text: "متجرك بيبدأ على رابط مجاني زي ahmedstore.matgarko.com. لو عندك دومين خاص، تقدر تربطه بنفسك على كل الباقات من «الإضافات» ← «الدومين الخاص». لو لسه ما اشتريتش دومين، اشتريه الأول من أي شركة دومينات (GoDaddy أو Namecheap أو غيرهم)." },
       { type: "h2", text: "1. أضف الدومين" },
       { type: "ol", items: [
         "اكتب الدومين في خانة «الدومين»، زي ahmedstore.com.",
