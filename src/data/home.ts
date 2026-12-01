@@ -186,7 +186,7 @@ export const homeContent: Record<AppLanguage, HomeContent> = {
       text: "متجركو منصة مصرية لإنشاء المتاجر الإلكترونية بدون برمجة. بتفتح متجر باسمك في دقايق، وتضيف منتجاتك، وتستقبل الطلبات وتتابعها من لوحة تحكم بالعربي أو من تطبيق أندرويد.",
       audience: "لكل تاجر بيبيع على فيسبوك أو إنستجرام أو تيك توك أو واتساب، وعاوز متجر حقيقي من غير مبرمج ولا اشتراك شهري.",
       cards: [
-        { title: "متجر باسمك", text: "بشعارك وألوانك على رابط من متجركو، أو على دومينك الخاص في كل الباقات." },
+        { title: "متجر باسمك", text: "بشعارك وألوانك على رابط من متجركو، أو على دومينك الخاص بـ 30 ج.م في الشهر." },
         { title: "فلوسك بتوصلك إنت", text: "الدفع عند الاستلام، وتحويل إنستاباي أو محفظة، والبطاقات عبر حسابك في Paymob أو Kashier. متجركو ما بياخدش نسبة من مبيعاتك." },
         { title: "الشحن بطريقتك", text: "متجركو ما بيوصّلش الطلبات. إنت بتشحن مع شركتك أو مندوبك، وبتحدد سعر التوصيل لكل محافظة ومنطقة." },
         { title: "بتدفع لما تبيع", text: "بدون اشتراك شهري: 3 ج.م ثابتة على الطلب، وأول 20 طلب علينا، والطلب الوهمي ببلاش." },
@@ -389,7 +389,7 @@ export const homeContent: Record<AppLanguage, HomeContent> = {
       text: "Matgarko is an Egyptian no-code platform for creating online stores. You open a store in your name in minutes, add your products, and take and follow orders from an Arabic dashboard or the Android app.",
       audience: "For any merchant who sells on Facebook, Instagram, TikTok or WhatsApp and wants a real store with no developer and no monthly fee.",
       cards: [
-        { title: "A store in your name", text: "With your logo and colours on a Matgarko link, or on your own domain on every plan." },
+        { title: "A store in your name", text: "With your logo and colours on a Matgarko link, or on your own domain for 30 EGP a month." },
         { title: "Your money comes to you", text: "Cash on delivery, InstaPay or wallet transfer, and cards through your own Paymob or Kashier account. Matgarko takes no share of your sales." },
         { title: "Ship your way", text: "Matgarko does not deliver orders. You ship with your courier and set the delivery price for each governorate and area." },
         { title: "Pay when you sell", text: "No monthly fee: a flat 3 EGP per order, your first 20 orders on us, and fake orders free." },

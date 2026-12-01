@@ -102,7 +102,7 @@ export const englishFaqs = [
   {
     question: "Can I use my own domain, like mystore.com?",
     answer:
-      "Yes, on every plan. In the dashboard, go to Add-ons, then Your own domain, add it, type your domain, add the two DNS records shown at your domain company, and press «Check now». Once it's ready, make it your store's address in one tap; your old link keeps redirecting to it. Our support team helps on WhatsApp if you need it.",
+      "Yes, on every plan, for 30 EGP a month. In the dashboard, go to Add-ons, then Your own domain, add it, type your domain, add the two DNS records shown at your domain company, and press «Check now». Once it's ready, make it your store's address in one tap; your old link keeps redirecting to it. Our support team helps on WhatsApp if you need it.",
   },
   {
     question: "Are the core tools available on Starter?",
@@ -153,8 +153,8 @@ export const englishSimplePages: Record<string, EnglishPageContent> = {
       {
         title: "Grow without rebuilding",
         text:
-          "Start with the essentials, then move to Pro, with no per-order fee, as your business grows. Connect your own domain yourself in minutes on any plan, and our support team helps on WhatsApp if you need it.",
-        items: ["Plans for different stages", "Your own domain, self-serve on every plan", "Support for growing catalogs"],
+          "Start with the essentials, then move to Pro, with no per-order fee, as your business grows. Connect your own domain yourself in minutes on any plan, for 30 EGP a month, and our support team helps on WhatsApp if you need it.",
+        items: ["Plans for different stages", "Your own domain, self-serve, for 30 EGP a month", "Support for growing catalogs"],
       },
     ],
   },

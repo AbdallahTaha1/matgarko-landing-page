@@ -875,7 +875,7 @@ export function softwareSchema(page?: SeoPage) {
       "Meta Pixel, Conversions API, and Google Analytics",
       "Store statistics with profit and visit sources",
       "Import products from Excel",
-      "Connect your own domain yourself in minutes, on every plan",
+      "Connect your own domain yourself in minutes, on every plan, for 30 EGP a month",
     ] : [
       "إنشاء متجر إلكتروني بدون برمجة",
       "إدارة المنتجات والطلبات",
@@ -890,7 +890,7 @@ export function softwareSchema(page?: SeoPage) {
       "Meta Pixel وConversions API وGoogle Analytics",
       "إحصائيات المتجر بالأرباح ومصادر الزيارات",
       "استيراد المنتجات من Excel",
-      "اربط دومينك الخاص بنفسك في دقائق، على كل الباقات",
+      "اربط دومينك الخاص بنفسك في دقائق، على كل الباقات، بـ 30 ج.م في الشهر",
     ],
   };
 }
