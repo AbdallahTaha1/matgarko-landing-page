@@ -54,9 +54,11 @@ for (const language of ['ar', 'en'] as const) {
     // No trace of the old percentage pricing.
     await expect(main).not.toContainText(/1%|1,499|5 ج\.م للطلب|5 EGP per order|بحد أقصى|Capped at|مكتمل|completed order|عمولة|commission/i);
 
-    // Fake orders and hand-recorded orders are free.
+    // Fake orders are free. An order recorded by hand costs 1 EGP, the manual orders add-on (owner, 2026-12-01).
     await expect(main).toContainText(language === 'ar' ? 'درع الطلبات الوهمية' : 'fake-order shield');
     await expect(main).toContainText(language === 'ar' ? '«طلب جديد»' : '«New order»');
+    await expect(main).toContainText(language === 'ar' ? 'تسجيل الطلبات بنفسك إضافة' : 'Recording orders yourself is an add-on');
+    await expect(main).not.toContainText(language === 'ar' ? /بتسجلها بنفسك[^.]*ببلاش/ : /record yourself[^.]*are free/);
 
     // Defaults: 100 orders. Starter 300, Pro 2,000, so Starter saves 1,700.
     const calculator = page.locator('h3', { hasText: language === 'ar' ? 'احسب تكلفتك' : 'Work out your cost' }).locator('xpath=ancestor::div[contains(@class,"rounded-2xl")][1]');

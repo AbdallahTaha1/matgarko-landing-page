@@ -277,7 +277,7 @@ export const homeContent: Record<AppLanguage, HomeContent> = {
       popular: "الأنسب للبداية",
       included: "كل الباقات تشمل",
       compare: "قارن الباقات بالتفصيل",
-      note: "سعر ثابت على الطلب مهما كانت قيمته، والطلبات الوهمية وطلبات واتساب اللي بتسجلها بنفسك ببلاش.",
+      note: "سعر ثابت على الطلب مهما كانت قيمته. الطلبات الوهمية ببلاش، وطلب واتساب اللي بتسجله بنفسك بجنيه واحد.",
     },
     shield: {
       kicker: "درع الطلبات الوهمية",
@@ -480,7 +480,7 @@ export const homeContent: Record<AppLanguage, HomeContent> = {
       popular: "Best way to start",
       included: "Every plan includes",
       compare: "Compare plans in detail",
-      note: "A flat fee per order whatever its value; fake orders and WhatsApp orders you record yourself are free.",
+      note: "A flat fee per order whatever its value. Fake orders are free, and a WhatsApp order you record yourself costs 1 EGP.",
     },
     shield: {
       kicker: "Fake-order shield",

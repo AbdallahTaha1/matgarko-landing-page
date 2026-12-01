@@ -109,6 +109,12 @@ export const PRO_CHEAPER_ABOVE_ORDERS = Math.floor(tieOrders(free, pro));
 
 export const FREE_TO_PRO_ORDERS = breakevenOrders(free, pro);
 
+/**
+ * What an order the merchant records by hand costs, in pounds, on every plan: the manual orders add-on
+ * (owner, 2026-12-01). Such an order never pays the plan's own per-order fee.
+ */
+export const MANUAL_ORDER_FEE = 1;
+
 /** "666", for copy that quotes the break-even point. */
 export const PRO_CHEAPER_ABOVE_LABEL = PRO_CHEAPER_ABOVE_ORDERS.toLocaleString("en-US");
 
@@ -121,8 +127,8 @@ export const costTable = costTableOrders.map((orders) => ({
 
 /** Plain description of which orders are billed, shared by the pricing page, FAQs and AI context. */
 export const billableOrdersRule: Record<AppLanguage, string> = {
-  ar: "بنحسب كل طلب يتعمل في متجرك، ما عدا حاجتين ببلاش: الطلب الوهمي، يعني الطلب اللي درع الطلبات الوهمية علّم عليه وقت ما اتعمل (مكرر أو طلبات كتير من نفس الرقم) وبعدين اتلغى، والطلبات اللي بتسجلها بنفسك من واتساب أو التليفون من «طلب جديد».",
-  en: "Every order placed in your store is billed, with two exceptions that stay free: fake orders, meaning orders the fake-order shield flagged when they were placed (a duplicate, or many orders from the same number) and that were then canceled, and orders you record yourself from WhatsApp or phone calls with «New order».",
+  ar: "بنحسب كل طلب يتعمل في متجرك، ما عدا حاجتين: الطلب الوهمي ببلاش، يعني الطلب اللي درع الطلبات الوهمية علّم عليه وقت ما اتعمل (مكرر أو طلبات كتير من نفس الرقم) وبعدين اتلغى. والطلب اللي بتسجله بنفسك من واتساب أو التليفون من «طلب جديد» بجنيه واحد بس، وده إضافة بتضيفها من لوحة المتجر.",
+  en: "Every order placed in your store is billed, with two exceptions. Fake orders are free, meaning orders the fake-order shield flagged when they were placed (a duplicate, or many orders from the same number) and that were then canceled. And an order you record yourself from WhatsApp or a phone call with «New order» costs 1 EGP only; recording orders yourself is an add-on you add from the dashboard.",
 };
 
 export const pricingFaqs: Record<AppLanguage, Array<{ question: string; answer: string }>> = {

@@ -3,6 +3,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { PricingCalculator } from "@/components/PricingCalculator";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
+  MANUAL_ORDER_FEE,
   PRO_CHEAPER_ABOVE_LABEL,
   SIGNUP_URL,
   costTable,
@@ -43,12 +44,12 @@ const copy = {
       { label: `طلب بـ ${formatEgp(150, "ar")}`, fee: starter.perOrderFee },
       { label: `طلب بـ ${formatEgp(5000, "ar")}`, fee: starter.perOrderFee },
       { label: "طلب وهمي علّم عليه الدرع واتلغى", fee: 0 },
-      { label: "طلب من واتساب سجلته بنفسك", fee: 0 },
+      { label: "طلب من واتساب سجلته بنفسك", fee: MANUAL_ORDER_FEE },
     ],
     rules: [
       "كل طلب يتعمل في متجرك بيتحسب، حتى لو اتلغى أو رجع بعد كده.",
       "الطلب الوهمي ببلاش: لو درع الطلبات الوهمية علّم عليه وقت ما اتعمل (مكرر، أو طلبات كتير من نفس الرقم) وبعدين اتلغى، مش بيتحسب.",
-      "الطلبات اللي بتسجلها بنفسك من واتساب أو التليفون من «طلب جديد» ببلاش.",
+      `الطلب اللي بتسجله بنفسك من واتساب أو التليفون من «طلب جديد» بـ ${formatEgp(MANUAL_ORDER_FEE, "ar")} بس. تسجيل الطلبات بنفسك إضافة بتضيفها من لوحة المتجر.`,
       "بتوصلك فاتورة شهرية في لوحة التحكم، وتدفع بتحويل حسب التعليمات في الفاتورة.",
     ],
     tableTitle: "أمثلة جاهزة للتكلفة الشهرية",
@@ -82,12 +83,12 @@ const copy = {
       { label: `A ${formatEgp(150, "en")} order`, fee: starter.perOrderFee },
       { label: `A ${formatEgp(5000, "en")} order`, fee: starter.perOrderFee },
       { label: "A fake order flagged by the shield, then canceled", fee: 0 },
-      { label: "A WhatsApp order you recorded yourself", fee: 0 },
+      { label: "A WhatsApp order you recorded yourself", fee: MANUAL_ORDER_FEE },
     ],
     rules: [
       "Every order placed in your store is billed, even if it is later canceled or returned.",
       "Fake orders are free: if the fake-order shield flagged an order when it was placed (a duplicate, or many orders from the same number) and it was then canceled, it is not billed.",
-      "Orders you record yourself from WhatsApp or phone calls with «New order» are free.",
+      `An order you record yourself from WhatsApp or a phone call with «New order» costs ${formatEgp(MANUAL_ORDER_FEE, "en")} only. Recording orders yourself is an add-on you add from the dashboard.`,
       "You get a monthly invoice in your dashboard and pay by transfer following the instructions on the invoice.",
     ],
     tableTitle: "Ready-made monthly examples",
