@@ -84,7 +84,7 @@ function HeroVisual({ language }: { language: AppLanguage }) {
 
         <div className="w-[128px] shrink-0 overflow-hidden rounded-[1.6rem] border-[5px] border-gray-950 bg-gray-950 shadow-[0_24px_48px_-20px_rgba(10,33,30,0.6)] sm:w-[160px]">
           <img
-            src="/templates/soft.webp"
+            src="/templates/lamsa.webp"
             alt={t.storeAlt}
             width={480}
             height={935}
