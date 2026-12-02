@@ -372,6 +372,14 @@ seoPages["/answers"] = {
   keywords: ["متجركو", "تكلفة متجر إلكتروني", "بديل إيزي أوردرز", "منصة متاجر الخليج", "الطلبات الوهمية"],
 };
 
+seoPages["/services"] = {
+  path: "/services",
+  type: "website",
+  title: "خدمات تجهيز متجر إلكتروني بأسعار ثابتة | متجركو",
+  description: "نرفع منتجاتك ونظبط شكل متجرك ونجهّزه للإعلانات: خدمات بسعر ثابت للتاجر اللي لسه بيبدأ على متجركو، وتطلبها على واتساب.",
+  keywords: ["تجهيز متجر إلكتروني", "رفع منتجات متجر إلكتروني", "كتابة وصف منتجات", "سعر تجهيز متجر إلكتروني", "ربط بيكسل فيسبوك"],
+};
+
 seoPages["/media-buyers"] = {
   path: "/media-buyers",
   type: "website",
@@ -465,6 +473,7 @@ const arabicOrderedSeoPages = [
   seoPages["/compare/salla"],
   seoPages["/compare/woocommerce"],
   seoPages["/answers"],
+  seoPages["/services"],
   seoPages["/media-buyers"],
   seoPages["/media-buyers/login"],
   seoPages["/media-buyers/dashboard"],
@@ -1038,7 +1047,7 @@ function markdownPageList(pages = sitemapPages) {
 
 export function llmsTxt(lastmod = new Date().toISOString().slice(0, 10)) {
   const commercialPages = sitemapPages.filter((page) =>
-    ["/", "/pricing", "/solutions", "/themes", "/integrations", "/getting-started", "/compare", "/answers"].includes(stripLanguagePrefix(page.path)) ||
+    ["/", "/pricing", "/solutions", "/themes", "/integrations", "/getting-started", "/compare", "/answers", "/services"].includes(stripLanguagePrefix(page.path)) ||
     (countryFromPath(page.path) !== undefined && !page.path.endsWith("/register")) ||
     stripLanguagePrefix(page.path).startsWith("/compare/"),
   );

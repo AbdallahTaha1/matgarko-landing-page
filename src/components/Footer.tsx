@@ -23,6 +23,7 @@ const footerColumns = [
       { path: "/integrations", ar: "الدفع والشحن", en: "Payment and shipping" },
       { path: "/getting-started", ar: "خطوات البدء", en: "Getting started" },
       { path: "/pricing", ar: "الأسعار", en: "Pricing" },
+      { path: "/services", ar: "خدمات تجهيز المتجر", en: "Services", arabicOnly: true },
     ],
   },
   {
