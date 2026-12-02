@@ -209,11 +209,10 @@ test('verified signup preserves sources, converts once, then opens the dashboard
   await page.getByRole('link', { name: 'Create your store free' }).first().click();
   await expect(page).toHaveURL(/\/en\/register$/);
   await enterDetails(page);
-  await page.getByLabel('How did you hear about us?').selectOption('friend');
   await page.getByRole('button', { name: 'Send verification code', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Verify your email' })).toBeVisible();
   expect(state.submissions).toHaveLength(1);
-  expect(state.submissions[0]).toMatchObject({ discoverySource: 'friend', acquisition: { first: { source: 'google', medium: 'cpc', campaign: 'launch' }, last: { source: 'google' } } });
+  expect(state.submissions[0]).toMatchObject({ acquisition: { first: { source: 'google', medium: 'cpc', campaign: 'launch' }, last: { source: 'google' } } });
   await expect(page.getByRole('button', { name: /Resend code/ })).toBeDisabled();
   await page.getByLabel('Verification code', { exact: true }).fill('000000');
   await page.getByRole('button', { name: 'Verify and create store' }).click();
@@ -260,7 +259,7 @@ for (const consent of ['unknown', 'declined'] as const) {
     expect(await page.evaluate(() => localStorage.getItem('matgarko-acquisition'))).toBeNull();
   });
 }
-test('signup works without analytics consent or the optional discovery answer', async ({ page }) => {
+test('signup works without analytics consent, and asks nobody how they heard of us', async ({ page }) => {
   const state = await mockSignup(page, 'declined');
   await page.route('https://testshop.matgarko.com/admin', route => route.fulfill({ contentType: 'text/html', body: '<h1>Store dashboard</h1>' }));
   await page.goto('/en/register');
@@ -271,6 +270,7 @@ test('signup works without analytics consent or the optional discovery answer', 
   expect(state.submissions[0].acquisition).toMatchObject({ first: { source: 'direct', medium: 'none' }, last: { source: 'direct' } });
   expect(await page.evaluate(() => localStorage.getItem('matgarko-acquisition'))).toBeNull();
   expect(state.submissions[0].discoverySource).toBeUndefined();
+  await expect(page.locator('#discoverySource')).toHaveCount(0);
   state.ready = true;
   await page.getByLabel('Verification code', { exact: true }).fill('123456');
   await page.getByRole('button', { name: 'Verify and create store' }).click();
@@ -496,18 +496,15 @@ test('consent after navigation preserves the original campaign without private q
   expect(location.searchParams.has('token')).toBe(false);
 });
 
-test('Arabic mobile registration displays optional discovery choices without horizontal overflow', async ({ page }) => {
+test('Arabic mobile registration has no «عرفتنا منين؟» question and no horizontal overflow', async ({ page }) => {
   await mockSignup(page, 'declined');
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/register');
   await page.getByLabel('اسم المتجر', { exact: true }).fill('متجر تجريبي');
   await page.getByLabel(/^رابط المتجر/).fill('testshop');
   await page.getByRole('button', { name: 'التالي', exact: true }).click();
-  const discovery = page.getByLabel(/^عرفتنا منين؟/);
-  await expect(discovery).toBeVisible();
-  await expect(discovery).not.toHaveAttribute('required', '');
-  await discovery.selectOption('ai');
-  await expect(discovery).toHaveValue('ai');
+  await expect(page.getByLabel('البريد الإلكتروني', { exact: true })).toBeVisible();
+  await expect(page.getByText(/عرفتنا منين/)).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 

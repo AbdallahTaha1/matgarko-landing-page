@@ -4,7 +4,7 @@ const base = (import.meta.env.VITE_SIGNUP_API_URL || 'https://signup.matgarko.co
 export const signupApiBase = base;
 export interface SignupModel {
   storeName: string; subdomain: string; email: string; phone: string;
-  password: string; confirmPassword: string; acceptTerms: boolean; acquisition?: Acquisition; discoverySource?: string;
+  password: string; confirmPassword: string; acceptTerms: boolean; acquisition?: Acquisition;
   /** The country the store starts in (prices in its currency, deliveries inside it): the page's country version, never asked for. */
   country?: string;
   meta?: { sourceUrl: string; fbp?: string; fbc?: string };

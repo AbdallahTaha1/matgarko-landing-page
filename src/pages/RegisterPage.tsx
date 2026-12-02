@@ -366,10 +366,6 @@ export default function RegisterPage({ country = 'EG' }: { country?: CountryCode
               </div>
               <p id="password-hint" className={hintClass}>{t('8 أحرف على الأقل.', 'At least 8 characters.')}</p>
             </div>
-            <div><label htmlFor="discoverySource" className="block text-sm font-bold text-gray-700">{t('عرفتنا منين؟ — اختياري', 'How did you hear about us? — optional')}<select id="discoverySource" name="discoverySource" className={inputClass} value={form.discoverySource || ''} onChange={event => setForm(value => ({ ...value, discoverySource: event.target.value || undefined }))}>
-              <option value="">{t('اختار لو تحب', 'Select if you wish')}</option>
-              {[['google', 'جوجل', 'Google'], ['facebook_instagram', 'فيسبوك أو إنستجرام', 'Facebook or Instagram'], ['tiktok', 'تيك توك', 'TikTok'], ['youtube', 'يوتيوب', 'YouTube'], ['friend', 'ترشيح صديق', 'A friend'], ['whatsapp', 'واتساب', 'WhatsApp'], ['ai', 'ChatGPT أو أداة ذكاء اصطناعي', 'ChatGPT or another AI tool'], ['other', 'مصدر تاني', 'Another source']].map(([value, ar, en]) => <option key={value} value={value}>{t(ar, en)}</option>)}
-            </select></label></div>
             <button type="submit" disabled={busy || cooldown > 0 || !emailCheck.available || !phoneCheck.available} className="btn btn-primary w-full disabled:opacity-50">{busy ? <Loader2 className="h-5 w-5 animate-spin" /> : t('إرسال رمز التحقق', 'Send verification code')}{cooldown > 0 && ` (${cooldown})`}</button>
             {/* Pressing the button is the agreement, said right under it, in place of a checkbox. */}
             <p id="terms-notice" className="text-center text-xs leading-5 text-gray-500">{t('بالضغط على «إرسال رمز التحقق» أنت موافق على', 'By pressing “Send verification code” you agree to the')} <Link target="_blank" className="underline" to={english ? '/en/terms' : '/terms'}>{t('الشروط والأحكام', 'terms')}</Link> {t('و', 'and')} <Link target="_blank" className="underline" to={english ? '/en/privacy' : '/privacy'}>{t('سياسة الخصوصية', 'privacy policy')}</Link>.</p>
