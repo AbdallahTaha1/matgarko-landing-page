@@ -19,7 +19,6 @@ const navItems: NavItem[] = [
 ];
 
 const mobileExtraItems: NavItem[] = [
-  { path: "/services", ar: "خدمات تجهيز المتجر", en: "Services", arabicOnly: true },
   { path: "/blog", ar: "المدونة", en: "Blog" },
   { path: "/contact", ar: "تواصل معنا", en: "Contact" },
 ];

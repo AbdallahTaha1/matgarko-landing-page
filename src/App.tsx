@@ -25,7 +25,6 @@ import { Analytics } from "./components/Analytics";
 import { AnalyticsConsent } from "./components/AnalyticsConsent";
 import { SEO } from "./components/SEO";
 import { ThemesPage } from "./pages/ThemesPage";
-import { ServicesPage } from "./pages/ServicesPage";
 // Industry pages
 import { RestaurantsPage } from "./pages/industries/RestaurantsPage";
 import { ClothingPage } from "./pages/industries/ClothingPage";
@@ -123,7 +122,6 @@ export function AppRoutes() {
           ))}
           <Route path="ar-sa/compare/salla" element={<SaudiVsSallaPage />} />
           <Route path="answers" element={<AnswersPage />} />
-          <Route path="services" element={<ServicesPage />} />
           <Route path="media-buyers" element={<MediaBuyersPage />} />
           <Route path="media-buyers/login" element={<MediaBuyerLoginPage />} />
           <Route path="media-buyers/dashboard" element={<MediaBuyerDashboardPage />} />
