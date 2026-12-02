@@ -38,7 +38,7 @@ for (const browser of inAppBrowsers) {
       expect(box!.height).toBeGreaterThanOrEqual(48);
 
       // Every section is on the page and none pushes it sideways.
-      for (const heading of ['ما هي متجركو؟', 'أدوات بسيطة تخلي متجرك يبيع', 'اعرف الطلب الوهمي قبل ما تشحنه', '21 قالب جاهز حسب نوع متجرك، وغيّر الشكل وقت ما تحب', 'ابدأ مجاناً، وادفع لما تبيع', 'أسئلة شائعة', 'رابط متجرك مستنيك']) {
+      for (const heading of ['ما هي متجركو؟', 'أدوات بسيطة تخلي متجرك يبيع', 'اعرف الطلب الوهمي قبل ما تشحنه', '10 قالب جاهز حسب نوع متجرك، وغيّر الشكل وقت ما تحب', 'ابدأ مجاناً، وادفع لما تبيع', 'أسئلة شائعة', 'رابط متجرك مستنيك']) {
         await expect(page.getByRole('heading', { name: heading })).toBeAttached();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
@@ -81,4 +81,17 @@ test('the home page states what Matgarko is, with facts a search engine or an AI
   const schema = await page.locator('#matgarko-route-schema').textContent();
   expect(schema).toContain('"dateModified"');
   expect(schema).toContain('Paymob');
+});
+
+test('the real stores show a picture each and open in a new tab', async ({ page }) => {
+  await page.goto('/');
+
+  const stores = page.locator('section[aria-labelledby="stores-title"] li');
+  await expect(stores).toHaveCount(12);
+  for (const store of await stores.all()) {
+    await store.scrollIntoViewIfNeeded();
+    await expect(store.getByRole('link')).toHaveAttribute('href', /^https:\/\/.+\/$/);
+    await expect(store.getByRole('link')).toHaveAttribute('target', '_blank');
+    await expect.poll(() => store.locator('img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBe(480);
+  }
 });

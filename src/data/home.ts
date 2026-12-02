@@ -32,6 +32,7 @@ export type HomeContent = {
     title: string;
     lead: string;
     opensNewTab: string;
+    productsOver: (count: number) => string;
   };
   /** «ما هي متجركو؟»: the page's plain definition, written to be quoted on its own. */
   whatIs: {
@@ -179,6 +180,7 @@ export const homeContent: Record<AppLanguage, HomeContent> = {
       title: "متاجر حقيقية شغالة على متجركو",
       lead: "أكتر من 300 متجر اتفتح على متجركو. افتح أي واحد وشوف بنفسك شكل المتجر اللي هتطلع بيه.",
       opensNewTab: "(يفتح في تبويب جديد)",
+      productsOver: (count) => `أكتر من ${count} منتج`,
     },
     whatIs: {
       kicker: "تعرّف على متجركو",
@@ -371,6 +373,7 @@ export const homeContent: Record<AppLanguage, HomeContent> = {
       title: "Real stores running on Matgarko",
       lead: "More than 300 stores have opened on Matgarko. Open any of them to see the kind of store you will launch.",
       opensNewTab: "(opens in a new tab)",
+      productsOver: (count) => `${count}+ products`,
     },
     whatIs: {
       kicker: "Meet Matgarko",
