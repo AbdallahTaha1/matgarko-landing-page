@@ -69,7 +69,7 @@ export function ThemesPage() {
             تصميم المتجر
           </div>
           <h1 className="page-title mb-5">
-            14 قالب جاهز حسب نوع متجرك، بألوانك وشعارك
+            17 قالب جاهز حسب نوع متجرك، بألوانك وشعارك
           </h1>
           <p className="page-lead">
             اختار قالب يناسب اللي بتبيعه، وافتح مثاله، وشوف متجرك بيه قبل ما تستخدمه، أو اكتب إنت بتبيع إيه
@@ -85,9 +85,9 @@ export function ThemesPage() {
 
       <section className="band-soft overflow-hidden py-12 sm:py-16" aria-labelledby="themes-templates-title">
         <div className="container-x">
-          <h2 id="themes-templates-title" className="section-title text-center">القوالب الـ14</h2>
+          <h2 id="themes-templates-title" className="section-title text-center">القوالب الـ17</h2>
           <p className="section-lead mx-auto mt-3 max-w-2xl text-center">
-            للملابس والأحذية والشنط والذهب والعطور والعناية والأطفال والإلكترونيات والحلويات والقهوة والبقالة والأثاث. كل قالب بشكل مختلف لأعلى المتجر والعناوين وكروت المنتجات وأقسام الصفحة.
+            للملابس والأحذية والشنط والذهب والعطور والعناية والأطفال والإلكترونيات والحلويات والقهوة والبقالة والأثاث والهدايا والكتب والرياضة. كل قالب بشكل مختلف لأعلى المتجر والعناوين وكروت المنتجات وأقسام الصفحة.
           </p>
           <div className="mt-9">
             <TemplatePhones language="ar" />

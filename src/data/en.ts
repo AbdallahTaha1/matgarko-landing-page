@@ -87,7 +87,7 @@ export const englishFaqs = [
   {
     question: "Does Matgarko have ready store templates?",
     answer:
-      "Yes. Matgarko has 14 ready templates by kind of store, each with an example store you can open, that you preview on your own store before using, a home page builder with more than 20 section types, and an AI designer that suggests a complete look from your description. Your products and words stay as they are when you change template.",
+      "Yes. Matgarko has 17 ready templates by kind of store, each with an example store you can open, that you preview on your own store before using, a home page builder with more than 20 section types, and an AI designer that suggests a complete look from your description. Your products and words stay as they are when you change template.",
   },
   {
     question: "Can I connect Meta Pixel to my store?",
@@ -199,17 +199,17 @@ export const englishSimplePages: Record<string, EnglishPageContent> = {
   },
   themes: {
     kicker: "Store design",
-    title: "14 ready store templates by kind of store, in your colors and logo",
+    title: "17 ready store templates by kind of store, in your colors and logo",
     lead:
       "Pick a template that suits what you sell, open its example store, and preview your own store in it before you use it, or write what you sell and the AI designer suggests a complete look. Every template is built and tested for phones, where most of your shoppers buy, and your products and words stay as they are when you change template.",
     primaryCta: "Start your store",
     secondaryCta: "See pricing",
     sections: [
       {
-        title: "14 templates and an AI designer",
+        title: "17 templates and an AI designer",
         text:
-          "Templates for fashion, shoes, bags, jewellery, perfume, skin care, kids, electronics, sweets, coffee, groceries and furniture. Each changes the header, headings, product cards and home sections, and has an example store you can open. “Design my store” takes a short description of what you sell and proposes a full look you preview first.",
-        items: ["Fashion", "Shoes and bags", "Jewellery", "Perfume", "Skin care", "Kids", "Electronics", "Sweets and coffee", "Groceries", "Furniture"],
+          "Templates for fashion, shoes, bags, jewellery, perfume, skin care, kids, electronics, sweets, coffee, groceries, furniture, gifts, books and sports. Each changes the header, headings, product cards and home sections, and has an example store you can open. “Design my store” takes a short description of what you sell and proposes a full look you preview first.",
+        items: ["Fashion", "Shoes and bags", "Jewellery", "Perfume", "Skin care", "Kids", "Electronics", "Sweets and coffee", "Groceries", "Furniture", "Gifts and handmade", "Books", "Sports"],
       },
       {
         title: "Ready colors for your business",
@@ -1028,7 +1028,7 @@ export const englishSeoPages: Record<string, EnglishSeoEntry> = {
   "/en/themes": {
     title: "Online store templates and design, ready for phones | Matgarko",
     description:
-      "14 ready store templates by kind of store that you preview before using, an AI designer that suggests a full look, color palettes for your kind of business, your logo, fonts, and a home page builder.",
+      "17 ready store templates by kind of store that you preview before using, an AI designer that suggests a full look, color palettes for your kind of business, your logo, fonts, and a home page builder.",
     keywords: ["online store templates", "online store design", "AI store designer", "mobile online store", "store color palettes", "Arabic online store design"],
   },
   "/en/getting-started": {
