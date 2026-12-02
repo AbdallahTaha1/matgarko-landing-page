@@ -252,6 +252,14 @@ export const seoPages: Record<string, SeoPage> = {
     keywords: ["تأكيد الطلبات على واتساب", "رسائل تأكيد الطلب", "الدفع عند الاستلام واتساب"],
     type: "article",
   },
+  "/blog/facebook-ads-landing-page-egypt": {
+    path: "/blog/facebook-ads-landing-page-egypt",
+    title: "صفحة هبوط لإعلانات فيسبوك: إيه اللي يخليها تبيع | متجركو",
+    description:
+      "ما الذي تحتاجه صفحة الهبوط لتبيع من إعلانات فيسبوك بالدفع عند الاستلام: عنوان واضح، صور، سعر شامل، نموذج قصير، سرعة وتتبع صحيح.",
+    keywords: ["صفحة هبوط لإعلانات فيسبوك", "صفحة هبوط الدفع عند الاستلام", "إعلانات فيسبوك متجر إلكتروني مصر"],
+    type: "article",
+  },
   // Compare / competitor pages
   "/compare": {
     path: "/compare",
@@ -447,6 +455,7 @@ const arabicOrderedSeoPages = [
   seoPages["/blog/free-online-store-pros-cons"],
   seoPages["/blog/reduce-fake-cod-orders-egypt"],
   seoPages["/blog/confirm-orders-whatsapp-before-shipping"],
+  seoPages["/blog/facebook-ads-landing-page-egypt"],
   seoPages["/learn"],
   ...learnGuides.map((guide) => seoPages[`/learn/${guide.slug}`]),
   // Compare pages

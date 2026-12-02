@@ -932,6 +932,73 @@ export const englishBlogArticles: BlogArticle[] = [
       },
     ],
   },
+  {
+    slug: "facebook-ads-landing-page-egypt",
+    title: "Facebook ads landing page: what makes it sell",
+    description:
+      "What a landing page needs to sell from Facebook ads with cash on delivery: a clear headline, real photos, a total price, a short form, speed and tracking.",
+    category: "Beginner guide",
+    readingTime: "6 min read",
+    publishDate: "2026-12-02",
+    content: [
+      {
+        type: "p",
+        text: "You paid for the click, the customer opened the page, and left without ordering. Often the problem is the page, not the ad. This guide covers the practical elements that separate a page that brings orders from one that burns budget.",
+      },
+      {
+        type: "h2",
+        text: "Send each ad to a page with one goal",
+      },
+      {
+        type: "p",
+        text: "Point the ad at the product page or a dedicated page, not the store home page, so the customer is not lost among many products.",
+      },
+      {
+        type: "h2",
+        text: "First screen: match the ad's promise",
+      },
+      {
+        type: "p",
+        text: "Show the same product, image and promise as the ad, with a clear headline, a visible price and an order button without scrolling far.",
+      },
+      {
+        type: "h2",
+        text: "Real photos and short benefits",
+      },
+      {
+        type: "p",
+        text: "With cash on delivery the customer cannot touch the product, so use real photos from several angles and answer the questions you get on WhatsApp: material, size, colour, exchange policy and delivery time.",
+      },
+      {
+        type: "h2",
+        text: "Total price and a short form",
+      },
+      {
+        type: "p",
+        text: "Show the product price and delivery cost before confirming, and say payment is on delivery. Ask only for name, phone number, governorate and address, and quantity or size if needed.",
+      },
+      {
+        type: "h2",
+        text: "Trust, speed and mobile",
+      },
+      {
+        type: "p",
+        text: "State your exchange policy, show a real WhatsApp number, and give an honest delivery time. Most ad clicks come from phones, so compress images and test the page on mobile data.",
+      },
+      {
+        type: "h2",
+        text: "Tracking: know which ad brought the order",
+      },
+      {
+        type: "p",
+        text: "Make sure the Facebook pixel records the actual order, not just the page view. Matgarko supports the Meta pixel with Conversions API and shows the source of each order. Compare campaigns by delivery rate, not order count alone, and change one element at a time.",
+      },
+      {
+        type: "callout",
+        text: "Tip: open your ad on your phone as a new customer and follow the path to the order button. If you have to hunt for the price or shipping, your customer will too.",
+      },
+    ],
+  },
 ];
 
 export const englishSeoPages: Record<string, EnglishSeoEntry> = {
@@ -1092,6 +1159,13 @@ export const englishSeoPages: Record<string, EnglishSeoEntry> = {
     keywords: ["confirm orders on WhatsApp", "cash on delivery order confirmation", "WhatsApp message templates for orders"],
     type: "article",
   },
+  "/en/blog/facebook-ads-landing-page-egypt": {
+    title: "Facebook ads landing page: what makes it sell | Matgarko",
+    description:
+      "What a landing page needs to sell from Facebook ads with cash on delivery: a clear headline, real photos, a total price, a short form, speed and tracking.",
+    keywords: ["Facebook ads landing page", "cash on delivery landing page", "Facebook ads Egypt ecommerce"],
+    type: "article",
+  },
   "/en/compare": {
     title: "Compare ecommerce platforms for Egypt and MENA | Matgarko",
     description:
@@ -1150,6 +1224,7 @@ export const englishOrderedPaths = [
   "/en/blog/free-online-store-pros-cons",
   "/en/blog/reduce-fake-cod-orders-egypt",
   "/en/blog/confirm-orders-whatsapp-before-shipping",
+  "/en/blog/facebook-ads-landing-page-egypt",
   "/en/compare",
   "/en/compare/easyorders",
   "/en/compare/shopify",
