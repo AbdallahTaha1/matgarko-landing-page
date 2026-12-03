@@ -1,4 +1,4 @@
-import { TemplatePhones } from "@/components/HomeSections";
+import { ExamplePhones, TemplatePhones } from "@/components/HomeSections";
 import { StoreShowcase } from "@/components/StoreShowcase";
 import { SIGNUP_URL } from "@/data/pricing";
 import {
@@ -93,6 +93,18 @@ export function ThemesPage() {
             <TemplatePhones language="ar" />
           </div>
           <p className="mt-4 text-center text-xs text-gray-400">كل صورة من متجر تجريبي بالقالب. اضغط عليها وافتحه.</p>
+        </div>
+      </section>
+
+      <section className="overflow-hidden pt-12 sm:pt-16" aria-labelledby="themes-examples-title">
+        <div className="container-x">
+          <h2 id="themes-examples-title" className="section-title text-center">نفس القوالب في أنشطة تانية</h2>
+          <p className="section-lead mx-auto mt-3 max-w-2xl text-center">
+            القالب مش لنشاط واحد. غيّر اللون والصور، وهيليق على اللي بتبيعه.
+          </p>
+          <div className="mt-9">
+            <ExamplePhones language="ar" />
+          </div>
         </div>
       </section>
 

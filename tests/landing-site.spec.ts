@@ -53,8 +53,15 @@ test.describe('Matgarko Arabic ecommerce SaaS landing site', () => {
 
     await page.getByRole('navigation').getByRole('link', { name: 'تصميم المتجر' }).click();
     await page.waitForURL('**/themes');
-    await expect(page.getByRole('heading', { name: '10 قالب جاهز حسب نوع متجرك، بألوانك وشعارك' })).toBeVisible();
-    await expect(page.locator('#themes-templates-title ~ div img')).toHaveCount(10);
+    await expect(page.getByRole('heading', { name: '17 قالب جاهز حسب نوع متجرك، بألوانك وشعارك' })).toBeVisible();
+    await expect(page.locator('#themes-templates-title ~ div img')).toHaveCount(17);
+    const examples = page.locator('#themes-examples-title ~ div li');
+    await expect(examples).toHaveCount(6);
+    for (const example of await examples.all()) {
+      await example.scrollIntoViewIfNeeded();
+      await expect(example.getByRole('link')).toHaveAttribute('href', /^https:\/\/demo-[a-z]+\.matgarko\.com\/$/);
+      await expect.poll(() => example.locator('img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBe(480);
+    }
 
     await page.getByRole('navigation').getByRole('link', { name: 'الدفع والشحن' }).click();
     await page.waitForURL('**/integrations');

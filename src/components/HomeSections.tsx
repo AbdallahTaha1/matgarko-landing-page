@@ -119,28 +119,24 @@ export function FakeOrderShield({ language }: { language: AppLanguage }) {
   );
 }
 
-/**
- * The ready templates as phone screens, each opening its demo store: a row that scrolls sideways on phones,
- * rows of five on wide screens with a short last row centred. The home page shows the first ten, the store
- * design page all of them.
- */
-export function TemplatePhones({ language, limit }: { language: AppLanguage; limit?: number }) {
-  const t = homeContent[language].templates;
-  const items = limit ? t.items.slice(0, limit) : t.items;
+type Phone = { key: string; title: string; note: string; alt: string; open: string };
+
+/** Demo stores as phone screens, each opening its store: a row that scrolls sideways on phones, rows on wide screens with a short last row centred. */
+function StorePhones({ phones, sixInARow = false }: { phones: Phone[]; sixInARow?: boolean }) {
   return (
-    <ul className="scrollbar-none -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:justify-center lg:gap-x-5 lg:gap-y-9 lg:overflow-visible lg:px-0">
-      {items.map((item) => (
-        <li key={item.key} className="relative w-[215px] shrink-0 snap-start sm:w-[230px] lg:w-[calc(20%-1rem)]">
+    <ul className="scrollbar-none -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:justify-center lg:gap-x-5 lg:gap-y-9 lg:overflow-visible lg:px-0">
+      {phones.map((phone) => (
+        <li key={phone.key} className={cn("relative w-[215px] shrink-0 snap-start sm:w-[230px]", sixInARow ? "lg:w-[calc(16.66%-1.05rem)]" : "lg:w-[calc(20%-1rem)]")}>
           <a
-            href={`https://demo-${item.key}.matgarko.com/`}
+            href={`https://demo-${phone.key}.matgarko.com/`}
             target="_blank"
             rel="noopener"
-            aria-label={t.open(item.name)}
+            aria-label={phone.open}
             className="block overflow-hidden rounded-[1.5rem] border-[5px] border-gray-950 bg-gray-950 shadow-[0_20px_40px_-24px_rgba(10,33,30,0.55)] transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
           >
             <img
-              src={`/templates/${item.key}.webp`}
-              alt={t.alt(item.name, item.kind)}
+              src={`/templates/${phone.key}.webp`}
+              alt={phone.alt}
               width={480}
               height={935}
               loading="lazy"
@@ -148,11 +144,31 @@ export function TemplatePhones({ language, limit }: { language: AppLanguage; lim
               className="block h-auto w-full rounded-[1.1rem]"
             />
           </a>
-          <p className="mt-3 text-center text-sm font-extrabold text-gray-900">{item.name}</p>
-          <p className="text-center text-xs leading-6 text-gray-500">{item.kind}</p>
+          <p className="mt-3 text-center text-sm font-extrabold text-gray-900">{phone.title}</p>
+          <p className="text-center text-xs leading-6 text-gray-500">{phone.note}</p>
         </li>
       ))}
     </ul>
+  );
+}
+
+/** The ready templates, each with its demo store. The home page shows the first ten, the store design page all of them. */
+export function TemplatePhones({ language, limit }: { language: AppLanguage; limit?: number }) {
+  const t = homeContent[language].templates;
+  const items = limit ? t.items.slice(0, limit) : t.items;
+  return <StorePhones phones={items.map((item) => ({ key: item.key, title: item.name, note: item.kind, alt: t.alt(item.name, item.kind), open: t.open(item.name) }))} />;
+}
+
+/** Some of the templates on another line of business and in another colour. */
+export function ExamplePhones({ language }: { language: AppLanguage }) {
+  const t = homeContent[language].templates;
+  return (
+    <StorePhones
+      sixInARow
+      phones={t.examples.map((item) => ({
+        key: item.key, title: item.kind, note: t.exampleOf(item.template), alt: t.exampleAlt(item.template, item.kind), open: t.openExample(item.template, item.kind),
+      }))}
+    />
   );
 }
 

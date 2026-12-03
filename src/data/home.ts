@@ -59,6 +59,11 @@ export type HomeContent = {
     items: Array<{ key: string; name: string; kind: string }>;
     alt: (name: string, kind: string) => string;
     open: (name: string) => string;
+    /** Some of the templates again, each in a demo store of another line of business: its key, what it sells, its template. */
+    examples: Array<{ key: string; kind: string; template: string }>;
+    exampleOf: (template: string) => string;
+    exampleAlt: (template: string, kind: string) => string;
+    openExample: (template: string, kind: string) => string;
     aiTitle: string;
     aiText: string;
     aiBadge: string;
@@ -246,11 +251,22 @@ export const homeContent: Record<AppLanguage, HomeContent> = {
       ],
       alt: (name, kind) => `قالب «${name}» لمتجر ${kind} على متجركو، من الموبايل`,
       open: (name) => `افتح مثال قالب «${name}» في صفحة جديدة`,
+      examples: [
+        { key: "khatwa", kind: "أحذية", template: "ديباج" },
+        { key: "shanta", kind: "شنط ومحافظ", template: "ميزون" },
+        { key: "bunn", kind: "قهوة", template: "سكّر" },
+        { key: "athar", kind: "نظارات وساعات", template: "الصايغ" },
+        { key: "market", kind: "خضار وفاكهة", template: "بقالة" },
+        { key: "natural", kind: "عسل ومكسرات", template: "صنعة" },
+      ],
+      exampleOf: (template) => `قالب «${template}»`,
+      exampleAlt: (template, kind) => `متجر ${kind} بقالب «${template}» على متجركو، من الموبايل`,
+      openExample: (template, kind) => `افتح مثال متجر ${kind} بقالب «${template}» في صفحة جديدة`,
       aiTitle: "«صمّم متجري»",
       aiText: "اكتب إنت بتبيع إيه والشكل اللي تحبه، ويقترحلك شكل كامل لمتجرك تشوفه قبل ما تستخدمه.",
       aiBadge: "بالذكاء الاصطناعي",
       note: "كل صورة من متجر تجريبي بالقالب. اضغط عليها وافتحه.",
-      more: "شوف القوالب الـ21 كلها",
+      more: "شوف القوالب الـ17 كلها",
     },
     steps: {
       kicker: "طريقة البدء",
@@ -446,6 +462,17 @@ export const homeContent: Record<AppLanguage, HomeContent> = {
       ],
       alt: (name, kind) => `The ${name} template for a ${kind.toLowerCase()} store on Matgarko, on a phone`,
       open: (name) => `Open the ${name} template's example store in a new page`,
+      examples: [
+        { key: "khatwa", kind: "Shoes", template: "Dibaj" },
+        { key: "shanta", kind: "Bags and wallets", template: "Maison" },
+        { key: "bunn", kind: "Coffee", template: "Sukkar" },
+        { key: "athar", kind: "Glasses and watches", template: "Sayegh" },
+        { key: "market", kind: "Fruit and vegetables", template: "Baqala" },
+        { key: "natural", kind: "Honey and nuts", template: "Sanaa" },
+      ],
+      exampleOf: (template) => `${template} template`,
+      exampleAlt: (template, kind) => `A ${kind.toLowerCase()} store in the ${template} template on Matgarko, on a phone`,
+      openExample: (template, kind) => `Open the ${kind.toLowerCase()} example store in the ${template} template in a new page`,
       aiTitle: "Design my store",
       aiText: "Write what you sell and the look you like, and it suggests a complete look for your store that you preview before using.",
       aiBadge: "AI",

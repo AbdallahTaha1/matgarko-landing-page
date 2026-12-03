@@ -38,7 +38,7 @@ for (const browser of inAppBrowsers) {
       expect(box!.height).toBeGreaterThanOrEqual(48);
 
       // Every section is on the page and none pushes it sideways.
-      for (const heading of ['ما هي متجركو؟', 'أدوات بسيطة تخلي متجرك يبيع', 'اعرف الطلب الوهمي قبل ما تشحنه', '10 قالب جاهز حسب نوع متجرك، وغيّر الشكل وقت ما تحب', 'ابدأ مجاناً، وادفع لما تبيع', 'أسئلة شائعة', 'رابط متجرك مستنيك']) {
+      for (const heading of ['ما هي متجركو؟', 'أدوات بسيطة تخلي متجرك يبيع', 'اعرف الطلب الوهمي قبل ما تشحنه', '17 قالب جاهز حسب نوع متجرك، وغيّر الشكل وقت ما تحب', 'ابدأ مجاناً، وادفع لما تبيع', 'أسئلة شائعة', 'رابط متجرك مستنيك']) {
         await expect(page.getByRole('heading', { name: heading })).toBeAttached();
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
