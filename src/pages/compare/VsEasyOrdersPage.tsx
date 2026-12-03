@@ -30,6 +30,7 @@ export function VsEasyOrdersPage() {
         { feature: "إدارة كتالوج ومنتجات", matgarko: true, competitor: true },
         { feature: "كوبونات وخصومات", matgarko: "كل الباقات", competitor: true },
         { feature: "تطبيق موبايل للإدارة", matgarko: "أندرويد على Google Play، ولوحة التحكم من متصفح أي موبايل", competitor: true },
+        { feature: "صفحات هبوط للمنتجات", matgarko: true, competitor: true },
         { feature: "زر «اطلب الآن» في صفحة المنتج", matgarko: true, competitor: true },
         { feature: "بكسل ميتا وConversions API", matgarko: true, competitor: true },
         { feature: "ذكاء اصطناعي لكتابة المنتجات", matgarko: false, competitor: true },

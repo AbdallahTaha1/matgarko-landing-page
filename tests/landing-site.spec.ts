@@ -41,8 +41,21 @@ test.describe('Matgarko Arabic ecommerce SaaS landing site', () => {
     expect(hasHorizontalOverflow).toBe(false);
 
     await page.getByRole('button', { name: 'فتح القائمة' }).click();
-    await expect(page.getByRole('navigation', { name: 'القائمة الرئيسية' }).getByRole('link', { name: 'الأسعار' })).toBeVisible();
+    const menu = page.getByRole('navigation', { name: 'القائمة الرئيسية' });
+    await expect(menu.getByRole('link', { name: 'الأسعار' })).toBeVisible();
+    await menu.getByRole('link', { name: 'صفحات الهبوط' }).click();
+    await page.waitForURL('**/landing-pages');
   });
+
+  for (const path of ['/', '/en']) {
+    test(`the header of ${path} fits a small laptop: its signup button is not cut off`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 720 });
+      await page.goto(path);
+      const box = await page.locator('header a.btn-primary').boundingBox();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(1280);
+    });
+  }
 
   test('commercial navigation pages load with current positioning', async ({ page }) => {
     await page.goto('/');

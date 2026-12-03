@@ -43,7 +43,7 @@ const solutionBlocks = [
   {
     icon: <Megaphone className="w-7 h-7" />,
     title: "الإعلانات والتتبع",
-    text: "اربط Meta Pixel وConversions API وGoogle Analytics وGoogle Search Console بنفسك، وزر «اطلب الآن» في صفحة المنتج يقصّر طريق العميل من الإعلان للطلب.",
+    text: "اعمل صفحة هبوط لمنتجك فيها عروضه ونموذج الطلب، ورابط لكل إعلان. واربط Meta Pixel وConversions API وGoogle Analytics وGoogle Search Console بنفسك.",
   },
   {
     icon: <BarChart3 className="w-7 h-7" />,

@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Clock, MapPin, MessageCircle } from "lucide-react";
+import { PhoneShots } from "@/components/PhoneShots";
 import { getLearnGuide, learnGuides, type LearnSection } from "@/data/learn";
 import { WHATSAPP_URL } from "@/lib/seo";
 import { NotFoundPage } from "@/pages/NotFoundPage";
@@ -80,6 +81,13 @@ function renderSection(section: LearnSection, index: number) {
             <span className="block text-xs text-gray-400">اضغط على الصورة لتكبيرها</span>
           </figcaption>
         </figure>
+      );
+    case "phones":
+      return (
+        <div key={index} className="my-8 lg:-mx-24">
+          <PhoneShots shots={section.shots} itemClassName="w-[250px] sm:w-[250px]" enlarge="فتح الصورة بالحجم الكامل" />
+          <p className="text-center text-xs text-gray-400">اضغط على أي صورة لتكبيرها</p>
+        </div>
       );
     default:
       return null;

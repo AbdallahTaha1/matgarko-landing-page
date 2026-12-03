@@ -7,6 +7,7 @@ import { billableOrdersRule, formatEgp, perOrderFeeLabel, plans, pricingFaqs, pr
 import { localizePath, stripLanguagePrefix } from "@/lib/i18n";
 import { answers } from "@/data/answers";
 import { HOME_UPDATED } from "@/data/home";
+import { landingPagesContent } from "@/data/landingPages";
 import {
   ABROAD_PER_ORDER_USD,
   ABROAD_PRO_MONTHLY_USD,
@@ -39,6 +40,7 @@ const CORE_TOPICS = [
   "Product and order management",
   "Online card payments through Paymob and Kashier",
   "Ready store templates and an AI store designer",
+  "Product landing pages with an order form",
   "Fake-order protection for cash on delivery",
 ];
 
@@ -95,6 +97,13 @@ export const seoPages: Record<string, SeoPage> = {
     description:
       "17 قالب جاهز حسب نوع متجرك تشوفها قبل ما تستخدمها، و«صمّم متجري» بالذكاء الاصطناعي، وألوان حسب نشاطك ولوجو وخطوط وأكتر من 20 نوع قسم للصفحة الرئيسية.",
     keywords: ["قوالب متجر إلكتروني", "تصميم متجر إلكتروني", "قوالب متجر جاهزة", "تصميم متجر بالذكاء الاصطناعي", "شكل متجر إلكتروني", "ألوان المتجر", "متجر إلكتروني للموبايل"],
+  },
+  "/landing-pages": {
+    path: "/landing-pages",
+    title: "عمل صفحة هبوط لمنتجك من الموبايل، بنموذج طلب | متجركو",
+    description:
+      "اعمل صفحة هبوط لمنتجك في دقايق من غير مصمم: 3 صفحات جاهزة تتملي من منتجك، عروض القطع ونموذج الطلب جوه الصفحة، ورابط لكل إعلان بنتيجته. مجانية في كل الباقات.",
+    keywords: ["صفحة هبوط", "عمل صفحة هبوط", "تصميم صفحة هبوط", "صفحات هبوط", "لاندينج بيج", "landing page بالعربي", "صفحة هبوط لمنتج", "صفحة هبوط دفع عند الاستلام"],
   },
   "/getting-started": {
     path: "/getting-started",
@@ -303,7 +312,7 @@ seoPages["/learn"] = {
   path: "/learn",
   title: "مركز التعلّم | شروحات إدارة متجرك خطوة بخطوة | متجركو",
   description:
-    "شروحات قصيرة بالصور من لوحة تحكم متجركو: إضافة المنتجات، متابعة الطلبات، ضبط الشحن، كوبونات الخصم، البيكسل، وتصميم المتجر.",
+    "شروحات قصيرة بالصور من لوحة تحكم متجركو: إضافة المنتجات، متابعة الطلبات، ضبط الشحن، كوبونات الخصم، صفحات الهبوط، البيكسل، وتصميم المتجر.",
   keywords: ["مركز تعلم متجركو", "شرح لوحة تحكم المتجر", "إدارة متجر إلكتروني", "شرح إضافة منتج", "شرح الشحن والطلبات"],
   type: "website",
 };
@@ -418,6 +427,7 @@ export const sitemapPages = indexableSeoPages.map((page) => {
   const isCommercial =
     page.path === "/pricing" ||
     page.path === "/themes" ||
+    page.path === "/landing-pages" ||
     page.path === "/solutions" ||
     page.path === "/integrations" ||
     page.path.startsWith("/compare");
@@ -434,6 +444,7 @@ const arabicOrderedSeoPages = [
   seoPages["/"],
   seoPages["/solutions"],
   seoPages["/themes"],
+  seoPages["/landing-pages"],
   seoPages["/integrations"],
   seoPages["/getting-started"],
   seoPages["/pricing"],
@@ -655,6 +666,7 @@ export function questionsSchema(items: { question: string; answer: string }[]) {
 export function countryQuestionsSchema(page: SeoPage) {
   const country = countryFromPath(page.path);
   if (page.path === "/answers") return questionsSchema(answers);
+  if (stripLanguagePrefix(page.path) === "/landing-pages") return questionsSchema(landingPagesContent[pageLocale(page) === "en" ? "en" : "ar"].faq.items);
   if (country && stripCountryPrefix(page.path) === "") return questionsSchema(countryFaqs(country));
   return null;
 }
@@ -876,7 +888,8 @@ export function softwareSchema(page?: SeoPage) {
       "17 ready store templates by kind of store, a home page builder, and an AI designer that suggests a store look",
       "Accept cash on delivery, InstaPay or wallet transfers, and cards through Paymob or Kashier",
       "Fake-order shield: flagged fake orders are not billed",
-      "Ad page for every product, abandoned-checkout follow-up on WhatsApp",
+      "Landing pages for products with quantity offers and an order form on the page",
+      "Abandoned-checkout follow-up on WhatsApp",
       "Product catalog feeds for Meta, TikTok and Google",
       "Order now button on product pages",
       "Set delivery prices by area",
@@ -891,7 +904,8 @@ export function softwareSchema(page?: SeoPage) {
       "17 قالب جاهز حسب نوع المتجر، ومنشئ للصفحة الرئيسية، و«صمّم متجري» بالذكاء الاصطناعي",
       "الدفع عند الاستلام، وتحويل إنستاباي أو محفظة، والبطاقات عبر Paymob أو Kashier",
       "درع الطلبات الوهمية: الطلب الوهمي لا تُخصم رسومه",
-      "صفحة إعلان لكل منتج، ومتابعة الطلبات غير المكتملة على واتساب",
+      "صفحات هبوط للمنتجات بعروض القطع ونموذج الطلب جوه الصفحة",
+      "متابعة الطلبات غير المكتملة على واتساب",
       "كتالوج منتجات لـMeta وTikTok وGoogle",
       "زر «اطلب الآن» في صفحة المنتج",
       "تحديد سعر التوصيل لكل منطقة",
@@ -1038,7 +1052,7 @@ function markdownPageList(pages = sitemapPages) {
 
 export function llmsTxt(lastmod = new Date().toISOString().slice(0, 10)) {
   const commercialPages = sitemapPages.filter((page) =>
-    ["/", "/pricing", "/solutions", "/themes", "/integrations", "/getting-started", "/compare", "/answers"].includes(stripLanguagePrefix(page.path)) ||
+    ["/", "/pricing", "/solutions", "/themes", "/landing-pages", "/integrations", "/getting-started", "/compare", "/answers"].includes(stripLanguagePrefix(page.path)) ||
     (countryFromPath(page.path) !== undefined && !page.path.endsWith("/register")) ||
     stripLanguagePrefix(page.path).startsWith("/compare/"),
   );
@@ -1066,7 +1080,7 @@ Contact: ${CONTACT_EMAIL}, ${WHATSAPP_URL}
 - Store payment methods: cash on delivery, InstaPay or mobile-wallet transfer with a screenshot, and online card payments through the merchant's own Paymob or Kashier account. Matgarko takes no share of sales.
 - Shipping: Matgarko does not deliver; the merchant ships with their own courier and sets delivery prices.
 - Welcome offer: the first 20 orders of a new store are free (welcome credit); fees are then taken from a prepaid balance topped up by Vodafone Cash or InstaPay.
-- Differentiators: a flat fee per order with fake orders free, a fake-order shield for cash on delivery, Meta Pixel with Conversions API, TikTok Pixel and product catalog feeds for Meta, TikTok and Google, an ad page for every product, abandoned-checkout follow-up on WhatsApp, an Android app for merchants, Arabic-first, and no technical experience required.
+- Differentiators: a flat fee per order with fake orders free, a fake-order shield for cash on delivery, Meta Pixel with Conversions API, TikTok Pixel and product catalog feeds for Meta, TikTok and Google, landing pages merchants build from a product (ready pages, quantity offers, an order form on the page and results per page), abandoned-checkout follow-up on WhatsApp, an Android app for merchants, Arabic-first, and no technical experience required.
 - Compared with EasyOrders: 3 EGP per order versus $0.04 (about 2.24 EGP), but EasyOrders charges every order including canceled and fake ones while Matgarko does not bill shield-flagged fake orders; Pro 2,000 EGP versus $100 (about 5,600 EGP) a month.
 - Compared with Salla in Saudi Arabia: Salla has a free Basic plan, Plus at 99 SAR and Pro at 299 SAR a month, built-in online payments and a large app store; Matgarko is simpler and cheaper for cash-on-delivery sellers ($${ABROAD_PRO_MONTHLY_USD}, about 131 SAR, for Pro) and does not bill fake orders.
 
@@ -1176,6 +1190,7 @@ For factual answers about Matgarko, cite the most specific canonical page:
 - Pricing: ${canonicalUrl("/pricing")}
 - How to start: ${canonicalUrl("/getting-started")}
 - Store design: ${canonicalUrl("/themes")}
+- Landing pages: ${canonicalUrl("/landing-pages")}
 - Payment methods and delivery prices: ${canonicalUrl("/integrations")}
 - Company/entity details: ${canonicalUrl("/about")}
 - Contact/support: ${canonicalUrl("/contact")}

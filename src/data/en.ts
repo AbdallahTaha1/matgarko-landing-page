@@ -90,6 +90,11 @@ export const englishFaqs = [
       "Yes. Matgarko has 17 ready templates by kind of store, each with an example store you can open, that you preview on your own store before using, a home page builder with more than 20 section types, and an AI designer that suggests a complete look from your description. Your products and words stay as they are when you change template.",
   },
   {
+    question: "Can I make a landing page for a product I advertise?",
+    answer:
+      "Yes, free on every plan. Choose the product, answer a few questions, and you get a page with its photos, price, offers and order form. Change what you like, publish it with a link for each ad, and see how many visits and orders each page brought.",
+  },
+  {
     question: "Can I connect Meta Pixel to my store?",
     answer:
       "Yes. In your store design settings, add your Meta Pixel ID (or paste the whole pixel code) and a Conversions API token, plus Google Analytics and Google Search Console, without a developer. The store sends views, add-to-carts, checkouts, and purchases to your ads, and each purchase arrives from both the browser and the server without being counted twice.",
@@ -141,8 +146,8 @@ export const englishSimplePages: Record<string, EnglishPageContent> = {
       {
         title: "Advertise and measure",
         text:
-          "Connect Meta Pixel, the Conversions API, Google Analytics, and Google Search Console yourself, and let shoppers order straight from the product page with Order now. Store statistics show sales, profit after cost, visit sources, best sellers, and searches.",
-        items: ["Meta Pixel and Conversions API", "Google Analytics and Search Console", "Sales, profit, and visit sources"],
+          "Make a landing page for the product you advertise, with its offers and order form on the page and a link for each ad. Connect Meta Pixel, the Conversions API, Google Analytics, and Google Search Console yourself. Store statistics show sales, profit after cost, visit sources, best sellers, and searches.",
+        items: ["Landing pages with an order form", "Meta Pixel and Conversions API", "Google Analytics and Search Console", "Sales, profit, and visit sources"],
       },
       {
         title: "Design the store shoppers see",
@@ -951,7 +956,7 @@ export const englishBlogArticles: BlogArticle[] = [
       },
       {
         type: "p",
-        text: "Point the ad at the product page or a dedicated page, not the store home page, so the customer is not lost among many products.",
+        text: "Point the ad at the product page or a dedicated page, not the store home page, so the customer is not lost among many products. On Matgarko you can make a landing page for any product, with its offers and order form on the page.",
       },
       {
         type: "h2",
@@ -1030,6 +1035,12 @@ export const englishSeoPages: Record<string, EnglishSeoEntry> = {
     description:
       "17 ready store templates by kind of store that you preview before using, an AI designer that suggests a full look, color palettes for your kind of business, your logo, fonts, and a home page builder.",
     keywords: ["online store templates", "online store design", "AI store designer", "mobile online store", "store color palettes", "Arabic online store design"],
+  },
+  "/en/landing-pages": {
+    title: "Product landing pages with an order form | Matgarko",
+    description:
+      "Make a landing page for your product in minutes without a designer: 3 ready pages filled from your product, quantity offers and an order form on the page, and a link with results for each ad. Free on every plan.",
+    keywords: ["product landing page", "landing page builder", "Arabic landing page", "cash on delivery landing page", "landing page with order form", "Facebook ads landing page builder"],
   },
   "/en/getting-started": {
     title: "How to start an online store with Matgarko",
@@ -1203,6 +1214,7 @@ export const englishOrderedPaths = [
   "/en",
   "/en/solutions",
   "/en/themes",
+  "/en/landing-pages",
   "/en/integrations",
   "/en/getting-started",
   "/en/pricing",

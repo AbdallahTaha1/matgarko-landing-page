@@ -25,6 +25,7 @@ import { Analytics } from "./components/Analytics";
 import { AnalyticsConsent } from "./components/AnalyticsConsent";
 import { SEO } from "./components/SEO";
 import { ThemesPage } from "./pages/ThemesPage";
+import { LandingPagesPage } from "./pages/LandingPagesPage";
 // Industry pages
 import { RestaurantsPage } from "./pages/industries/RestaurantsPage";
 import { ClothingPage } from "./pages/industries/ClothingPage";
@@ -84,6 +85,7 @@ export function AppRoutes() {
           <Route path="solutions" element={<SolutionsPage />} />
           <Route path="integrations" element={<IntegrationsPage />} />
           <Route path="themes" element={<ThemesPage />} />
+          <Route path="landing-pages" element={<LandingPagesPage />} />
           <Route path="getting-started" element={<DevelopersPage />} />
           <Route path="pricing" element={<PricingPage />} />
           <Route path="contact" element={<ContactPage />} />
@@ -130,6 +132,7 @@ export function AppRoutes() {
           <Route path="en/solutions" element={<EnglishSolutionsPage />} />
           <Route path="en/integrations" element={<EnglishIntegrationsPage />} />
           <Route path="en/themes" element={<EnglishThemesPage />} />
+          <Route path="en/landing-pages" element={<LandingPagesPage language="en" />} />
           <Route path="en/getting-started" element={<EnglishGettingStartedPage />} />
           <Route path="en/pricing" element={<EnglishPricingPage />} />
           <Route path="en/contact" element={<EnglishContactPage />} />

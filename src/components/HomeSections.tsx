@@ -1,6 +1,8 @@
 import { Reveal } from "@/components/motion/Reveal";
+import { PhoneShots } from "@/components/PhoneShots";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HOME_UPDATED, homeContent } from "@/data/home";
+import { landingPagesContent } from "@/data/landingPages";
 import { SIGNUP_URL } from "@/data/pricing";
 import { localizePath, type AppLanguage } from "@/lib/i18n";
 import { useRememberedStore } from "@/lib/storeAccess";
@@ -60,6 +62,43 @@ export function WhatIs({ language }: { language: AppLanguage }) {
               </div>
             ))}
           </dl>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** Landing pages: three real screens and what a merchant gets, linking to their own page. */
+export function LandingPagesSection({ language }: { language: AppLanguage }) {
+  const t = landingPagesContent[language].home;
+  return (
+    <section id="landing-pages" className="section band-soft overflow-hidden" aria-labelledby="landing-pages-title">
+      <div className="container-x grid gap-7 lg:grid-cols-[0.85fr_1.15fr] lg:gap-x-12">
+        <Reveal className="lg:self-end">
+          <SectionHeading id="landing-pages-title" kicker={t.kicker} title={t.title} lead={t.lead} align="start" className="text-balance" />
+        </Reveal>
+
+        {/* On phones the pictures come right after the heading; on wide screens they stand beside all the words. */}
+        <Reveal delay={80} className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <PhoneShots shots={t.shots} itemClassName="lg:w-[182px]" />
+        </Reveal>
+
+        <Reveal>
+          <ul className="space-y-3">
+            {t.points.map((point) => (
+              <li key={point} className="flex gap-2.5 text-sm leading-7 text-gray-700 sm:text-base sm:leading-8">
+                <CheckCircle2 className="mt-1.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                {point}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Link to={localizePath("/landing-pages", language)} className="btn btn-secondary w-full sm:w-auto">
+              {t.link}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </Link>
+            <p className="text-center text-sm font-bold text-emerald-700">{t.free}</p>
+          </div>
         </Reveal>
       </div>
     </section>

@@ -7,11 +7,13 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import logo from "../assets/logo.png";
 
-type NavItem = { path: string; ar: string; en: string; arabicOnly?: boolean };
+/** `menuOnly` items are in the phone menu; the row on wide screens has room for six beside the buttons. */
+type NavItem = { path: string; ar: string; en: string; arabicOnly?: boolean; menuOnly?: boolean };
 
 const navItems: NavItem[] = [
   { path: "/solutions", ar: "الحلول", en: "Solutions" },
   { path: "/themes", ar: "تصميم المتجر", en: "Store design" },
+  { path: "/landing-pages", ar: "صفحات الهبوط", en: "Landing pages", menuOnly: true },
   { path: "/integrations", ar: "الدفع والشحن", en: "Payment and shipping" },
   { path: "/getting-started", ar: "خطوات البدء", en: "Getting started" },
   { path: "/learn", ar: "مركز التعلّم", en: "Learn", arabicOnly: true },
@@ -65,7 +67,7 @@ export function Navbar() {
         </Link>
 
         <nav aria-label={navLabel} className="hidden items-center gap-1 xl:flex">
-          {shownNavItems.map((item) => (
+          {shownNavItems.filter((item) => !item.menuOnly).map((item) => (
             <Link
               key={item.path}
               to={localizeFor(item.path, pathname)}

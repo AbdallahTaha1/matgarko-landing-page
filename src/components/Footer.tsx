@@ -20,6 +20,7 @@ const footerColumns = [
       { path: "/download", ar: "تحميل التطبيق", en: "Get the app" },
       { path: "/solutions", ar: "الحلول", en: "Solutions" },
       { path: "/themes", ar: "تصميم المتجر", en: "Store design" },
+      { path: "/landing-pages", ar: "صفحات الهبوط", en: "Landing pages" },
       { path: "/integrations", ar: "الدفع والشحن", en: "Payment and shipping" },
       { path: "/getting-started", ar: "خطوات البدء", en: "Getting started" },
       { path: "/pricing", ar: "الأسعار", en: "Pricing" },

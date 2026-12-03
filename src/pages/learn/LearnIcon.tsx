@@ -1,5 +1,5 @@
 import type { LearnIcon as LearnIconName } from "@/data/learn";
-import { ClipboardList, Globe, LayoutTemplate, Package, Palette, Rocket, Target, Ticket, Truck } from "lucide-react";
+import { ClipboardList, Globe, LayoutTemplate, MousePointerClick, Package, Palette, Rocket, Target, Ticket, Truck } from "lucide-react";
 
 const icons = {
   rocket: Rocket,
@@ -8,6 +8,7 @@ const icons = {
   truck: Truck,
   ticket: Ticket,
   target: Target,
+  pointer: MousePointerClick,
   palette: Palette,
   layout: LayoutTemplate,
   globe: Globe,
