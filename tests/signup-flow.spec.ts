@@ -553,7 +553,7 @@ test('a mistyped mail domain is offered the likely address', async ({ page }) =>
 test('a signup that follows a Facebook ad click carries the Meta browser ids', async ({ page }) => {
   const state = await mockSignup(page, 'accepted');
   await page.addInitScript(() => { document.cookie = '_fbp=fb.1.1700000000.123; path=/'; });
-  await page.goto('/en/register?utm_source=fb&utm_medium=paid&utm_campaign=leads_oct&utm_content=b_before_after&utm_term=52540161156250&fbclid=IwAR0abc', { referer: 'https://m.facebook.com/?_rdr' });
+  await page.goto('/en/register?utm_source=fb&utm_medium=paid&utm_campaign=leads_oct&utm_content=b_before_after&utm_term=52540161156250&utm_id=52539907292250&fbclid=IwAR0abc', { referer: 'https://m.facebook.com/?_rdr' });
   await enterDetails(page);
   await page.getByRole('button', { name: 'Send verification code', exact: true }).click();
   await expect.poll(() => state.submissions.length).toBe(1);

@@ -20,7 +20,8 @@ let loaded = false;
 let lastPage = '';
 const pendingSignups = new Set<string>();
 const sentSignups = new Set<string>();
-const allowedQueryKeys = new Set(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'fbclid']);
+// Meta adds utm_id to every ad link by itself, so without it here no ad visitor is counted.
+const allowedQueryKeys = new Set(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'gclid', 'gbraid', 'wbraid', 'fbclid']);
 
 // Meta reads URLs itself. Suppress tracking on URLs/referrers containing
 // non-marketing query parameters rather than forwarding possible signup secrets.
