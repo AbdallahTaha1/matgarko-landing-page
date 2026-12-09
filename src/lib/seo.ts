@@ -269,6 +269,14 @@ export const seoPages: Record<string, SeoPage> = {
     keywords: ["صفحة هبوط لإعلانات فيسبوك", "صفحة هبوط الدفع عند الاستلام", "إعلانات فيسبوك متجر إلكتروني مصر"],
     type: "article",
   },
+  "/blog/calculate-real-profit-per-order-cod-egypt": {
+    path: "/blog/calculate-real-profit-per-order-cod-egypt",
+    title: "حساب الربح الحقيقي من كل طلب في الدفع عند الاستلام | متجركو",
+    description:
+      "احسب ربحك الحقيقي من كل طلب بالدفع عند الاستلام: تكلفة المنتج، الشحن، المرتجع، الإعلان ورسوم المنصة، مع مثال حسابي بسيط وخطوات عملية.",
+    keywords: ["حساب ربح الطلب", "ربح الدفع عند الاستلام", "حساب الربح الحقيقي متجر إلكتروني مصر"],
+    type: "article",
+  },
   // Compare / competitor pages
   "/compare": {
     path: "/compare",
@@ -467,6 +475,7 @@ const arabicOrderedSeoPages = [
   seoPages["/blog/reduce-fake-cod-orders-egypt"],
   seoPages["/blog/confirm-orders-whatsapp-before-shipping"],
   seoPages["/blog/facebook-ads-landing-page-egypt"],
+  seoPages["/blog/calculate-real-profit-per-order-cod-egypt"],
   seoPages["/learn"],
   ...learnGuides.map((guide) => seoPages[`/learn/${guide.slug}`]),
   // Compare pages

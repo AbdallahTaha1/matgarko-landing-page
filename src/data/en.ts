@@ -1004,6 +1004,81 @@ export const englishBlogArticles: BlogArticle[] = [
       },
     ],
   },
+  {
+    slug: "calculate-real-profit-per-order-cod-egypt",
+    title: "How to calculate your real profit per cash-on-delivery order",
+    description:
+      "Work out your real profit per cash-on-delivery order: product cost, shipping, returns, ads and platform fees, with a simple worked example and steps.",
+    category: "Beginner guide",
+    readingTime: "6 min read",
+    publishDate: "2026-12-09",
+    content: [
+      {
+        type: "p",
+        text: "Many merchants calculate profit as selling price minus purchase price. That is not your real profit. Between the order and the money in your hand sit ad spend, shipping, packaging and orders that came back uncollected.",
+      },
+      {
+        type: "h2",
+        text: "Product profit is not order profit",
+      },
+      {
+        type: "p",
+        text: "Order profit is what remains after every expense of getting the product to a customer who actually paid. Some orders you receive will not be delivered, but their costs were already paid, so calculate on delivered orders, not received ones.",
+      },
+      {
+        type: "h2",
+        text: "List every cost",
+      },
+      {
+        type: "p",
+        text: "Product cost, packaging, shipping paid versus shipping charged, ad spend, platform fees per order, return costs (shipping both ways and damage), and staff pay if any.",
+      },
+      {
+        type: "h2",
+        text: "Ad cost per delivered order",
+      },
+      {
+        type: "p",
+        text: "Divide total ad spend by delivered orders, not received orders. The lower your delivery rate, the higher the real cost of each order at the same ad price.",
+      },
+      {
+        type: "h2",
+        text: "A worked example with made-up numbers",
+      },
+      {
+        type: "p",
+        text: "Illustration only, not real store results. Price 400 EGP, product cost 180, packaging 10, shipping charged equals shipping paid. Ad spend 1,000 EGP brought 10 orders: 7 delivered, 3 returned at 120 EGP each in round-trip shipping, platform fee 3 EGP per order. Delivered profit 7 x 210 = 1,470, minus ads 1,000 = 470, minus fees 30 = 440, minus returns 360 = 80 EGP. That is about 8 EGP per order received, although the product looks like it earns 210 on paper.",
+      },
+      {
+        type: "h2",
+        text: "Find your break-even delivery rate",
+      },
+      {
+        type: "p",
+        text: "Change the number of delivered orders in the example until the net result nears zero. Treat that delivery rate as a red line, and pause or adjust any campaign that falls below it.",
+      },
+      {
+        type: "h2",
+        text: "Improve both sides",
+      },
+      {
+        type: "p",
+        text: "Lower costs by reviewing purchase price, packaging size and courier rates per governorate. Raise delivery by showing the total price up front, confirming on WhatsApp before shipping, and blocking numbers that refuse delivery.",
+      },
+      {
+        type: "h2",
+        text: "Track it weekly",
+      },
+      {
+        type: "p",
+        text: "Spend half an hour a week on three numbers: orders received, orders delivered and ad spend. On Matgarko you can follow each order's status, record refused deliveries to see your real delivery rate, and see each order's source to compare campaigns. The Starter plan has no monthly subscription and costs 3 EGP per order.",
+      },
+      {
+        type: "callout",
+        text: "Tip: keep a simple sheet for your best-selling product and update it weekly. If net profit per order is lower than expected, look at your delivery rate before raising ad budget.",
+      },
+    ],
+  },
 ];
 
 export const englishSeoPages: Record<string, EnglishSeoEntry> = {
@@ -1177,6 +1252,13 @@ export const englishSeoPages: Record<string, EnglishSeoEntry> = {
     keywords: ["Facebook ads landing page", "cash on delivery landing page", "Facebook ads Egypt ecommerce"],
     type: "article",
   },
+  "/en/blog/calculate-real-profit-per-order-cod-egypt": {
+    title: "Real profit per cash-on-delivery order | Matgarko",
+    description:
+      "Work out your real profit per cash-on-delivery order: product cost, shipping, returns, ads and platform fees, with a simple worked example and steps.",
+    keywords: ["profit per order", "cash on delivery profit", "calculate ecommerce profit Egypt"],
+    type: "article",
+  },
   "/en/compare": {
     title: "Compare ecommerce platforms for Egypt and MENA | Matgarko",
     description:
@@ -1237,6 +1319,7 @@ export const englishOrderedPaths = [
   "/en/blog/reduce-fake-cod-orders-egypt",
   "/en/blog/confirm-orders-whatsapp-before-shipping",
   "/en/blog/facebook-ads-landing-page-egypt",
+  "/en/blog/calculate-real-profit-per-order-cod-egypt",
   "/en/compare",
   "/en/compare/easyorders",
   "/en/compare/shopify",
