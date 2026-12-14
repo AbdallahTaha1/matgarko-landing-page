@@ -461,6 +461,18 @@ export function EnglishBlogArticlePage() {
           </div>
         </div>
       </section>
+      <section className="border-t border-gray-100 bg-gray-50 py-14" aria-labelledby="more-articles">
+        <div className="container mx-auto px-4 md:px-6">
+          <h2 id="more-articles" className="text-2xl font-black text-gray-950 font-heading">Keep reading</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {/* The three after this one, going round, so every article is offered somewhere. */}
+            {[1, 2, 3].map((step) => {
+              const next = englishBlogArticles[(englishBlogArticles.indexOf(article) + step) % englishBlogArticles.length];
+              return <ArticleCard key={next.slug} article={next} />;
+            })}
+          </div>
+        </div>
+      </section>
       <FinalCta />
     </article>
   );

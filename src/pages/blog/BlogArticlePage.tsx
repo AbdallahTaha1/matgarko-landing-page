@@ -68,7 +68,9 @@ export function BlogArticlePage() {
     return <NotFoundPage />;
   }
 
-  const otherArticles = blogArticles.filter((a) => a.slug !== slug).slice(0, 3);
+  // The three after this one, going round, so every article is offered somewhere.
+  const at = blogArticles.indexOf(article);
+  const otherArticles = [1, 2, 3].map((step) => blogArticles[(at + step) % blogArticles.length]);
 
   return (
     <div className="bg-white text-right" dir="rtl">

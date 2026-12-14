@@ -3,6 +3,7 @@ import { StoreShowcase } from "@/components/StoreShowcase";
 import {
   ABROAD_PER_ORDER_USD,
   ABROAD_PRO_MONTHLY_USD,
+  countries,
   type Country,
   countryPath,
   localMoney,
@@ -49,6 +50,20 @@ function CountryCta({ country }: { country: Country }) {
         </div>
       </div>
     </section>
+  );
+}
+
+const linkClass = "font-bold text-emerald-800 underline underline-offset-4";
+
+/** Only Saudi Arabia has its own comparison with Salla. */
+function SaudiSallaLink({ country }: { country: Country }) {
+  if (country.slug !== "ar-sa") return null;
+  return (
+    <p className="mt-3 text-sm">
+      <Link to="/ar-sa/compare/salla" className={linkClass}>
+        متجركو أم سلة؟ المقارنة للتاجر في السعودية
+      </Link>
+    </p>
   );
 }
 
@@ -138,6 +153,7 @@ export function CountryHomePage({ country }: { country: Country }) {
               كيف يحمي متجركو طلبات الدفع عند الاستلام {country.inName}
             </Link>
           </p>
+          <SaudiSallaLink country={country} />
         </div>
       </section>
 
@@ -220,6 +236,12 @@ export function CountryPricingPage({ country }: { country: Country }) {
             </article>
           </div>
           <p className="mt-4 text-xs leading-6 text-gray-500">القيم ب{country.currencyName} تقريبية بسعر صرف ثابت؛ الفاتورة نفسها بالدولار.</p>
+          <p className="mt-6 text-sm">
+            <Link to={countryPath(country, "/cod")} className={linkClass}>
+              الدفع عند الاستلام {country.inName}: كيف تقلل الطلبات الوهمية
+            </Link>
+          </p>
+          <SaudiSallaLink country={country} />
         </div>
       </section>
 
@@ -281,6 +303,19 @@ export function CountryCodPage({ country }: { country: Country }) {
               </p>
             </article>
           </div>
+
+          <nav aria-labelledby="country-cod-elsewhere" className="mt-10">
+            <h2 id="country-cod-elsewhere" className="text-lg font-extrabold text-gray-950 font-heading">الدفع عند الاستلام في دول أخرى</h2>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {countries.filter((other) => other.slug !== country.slug).map((other) => (
+                <li key={other.slug}>
+                  <Link to={countryPath(other, "/cod")} className={linkClass}>
+                    الطلبات الوهمية {other.inName}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 
