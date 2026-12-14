@@ -21,6 +21,7 @@ import {
   softwareSchema,
   webPageSchema,
   websiteSchema,
+  videoSchemas,
 } from "@/lib/seo";
 
 function upsertMeta(attribute: "name" | "property", value: string, content: string) {
@@ -145,6 +146,7 @@ export function SEO() {
       softwareSchema(page),
       breadcrumbSchema(page),
       ...(pageArticleSchema ? [pageArticleSchema] : []),
+      ...videoSchemas(page),
       ...(page.path === "/" || page.path === "/en" ? [faqSchema(page)] : []),
       ...(page.path === "/pricing" || page.path === "/en/pricing" ? [pricingFaqSchema(page)] : []),
       ...(countryQuestionsSchema(page) ? [countryQuestionsSchema(page)] : []),

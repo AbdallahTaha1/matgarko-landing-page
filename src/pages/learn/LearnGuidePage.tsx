@@ -1,7 +1,9 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Clock, MapPin, MessageCircle } from "lucide-react";
+import { LearnVideos } from "@/components/LearnVideos";
 import { PhoneShots } from "@/components/PhoneShots";
 import { getLearnGuide, learnGuides, type LearnSection } from "@/data/learn";
+import { videosOfGuide } from "@/data/learnVideos";
 import { WHATSAPP_URL } from "@/lib/seo";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { LearnIcon } from "./LearnIcon";
@@ -147,6 +149,9 @@ export function LearnGuidePage() {
             </span>
           </p>
         </header>
+
+        {/* Keyed by guide: a video playing on one stops when the next guide opens. */}
+        <LearnVideos key={guide.slug} videos={videosOfGuide(guide.slug)} />
 
         {headings.length > 2 && (
           <nav aria-label="محتويات الشرح" className="mb-8 rounded-xl border border-gray-200 p-5">

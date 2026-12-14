@@ -2,6 +2,7 @@ import { faqs } from "@/data/faqs";
 import { positioning } from "@/data/positioning";
 import { blogArticles } from "@/data/blog";
 import { learnGuides } from "@/data/learn";
+import { videosOfGuide } from "@/data/learnVideos";
 import { englishBlogArticles, englishFaqs, englishOrderedPaths, englishSeoPages } from "@/data/en";
 import { billableOrdersRule, formatEgp, perOrderFeeLabel, plans, pricingFaqs, pricingSummary } from "@/data/pricing";
 import { localizePath, stripLanguagePrefix } from "@/lib/i18n";
@@ -854,6 +855,25 @@ export function articleSchema(page: SeoPage) {
       "@id": `${SITE_URL}/#organization`,
     },
   };
+}
+
+/** A VideoObject for each video a learning guide shows. */
+export function videoSchemas(page: SeoPage) {
+  const slug = page.path.startsWith("/learn/") ? page.path.slice("/learn/".length) : "";
+  return videosOfGuide(slug).map((video) => ({
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: `${SITE_URL}${video.poster}`,
+    uploadDate: video.uploaded,
+    duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${video.id}`,
+    inLanguage: "ar-EG",
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  }));
 }
 
 export function sitemapXml() {
