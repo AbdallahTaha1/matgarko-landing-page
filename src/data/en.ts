@@ -1079,6 +1079,89 @@ export const englishBlogArticles: BlogArticle[] = [
       },
     ],
   },
+  {
+    slug: "bundle-offers-free-shipping-increase-order-value-egypt",
+    title: "Buy 2 offers and free shipping: raise your order value",
+    description:
+      "Raise order value with buy-2-and-save offers and free shipping on cash on delivery: check your margin, set a free-shipping threshold, and track results.",
+    category: "Beginner guide",
+    readingTime: "6 min read",
+    publishDate: "2026-12-16",
+    content: [
+      {
+        type: "p",
+        text: "Most merchants try to grow by spending more on ads. A cheaper route is raising the value of each order from customers who already arrived. Buy-2-and-save offers and free shipping above a threshold are common ways, but they must be calculated: a wrong offer can add orders and cut profit at once.",
+      },
+      {
+        type: "h2",
+        text: "Why order value matters on cash on delivery",
+      },
+      {
+        type: "p",
+        text: "Ad cost, shipping and packaging are roughly fixed per order, whether it holds one item or two. The second item shares costs that a brand-new order would pay in full, and shipping becomes a smaller share of the total.",
+      },
+      {
+        type: "h2",
+        text: "Check your margin first",
+      },
+      {
+        type: "p",
+        text: "Every discount comes out of your margin. Work out profit per item after product cost and packaging, then ask whether two items at a discount earn more than one item at full price. If not, the offer buys orders at the expense of profit.",
+      },
+      {
+        type: "h2",
+        text: "Designing a buy-2-and-save offer",
+      },
+      {
+        type: "p",
+        text: "Discount the pair or the second item, not each item alone. Options: a fixed price for two, a reduced second item, a ready bundle of two products that go together, or tiers for two and three items. Keep it understandable in two seconds and show the saving in pounds.",
+      },
+      {
+        type: "h2",
+        text: "Free shipping with a threshold",
+      },
+      {
+        type: "p",
+        text: "Unconditional free shipping eats profit on small orders. Set a minimum above your current average order so customers need to add one item to reach it, and check real courier cost per governorate before choosing the number.",
+      },
+      {
+        type: "h2",
+        text: "Show the offer where customers decide",
+      },
+      {
+        type: "p",
+        text: "Put it on the product page, in the ad and landing page with the same wording, in the cart as a reminder of how much is left for free shipping, and in the WhatsApp confirmation message as a polite suggestion.",
+      },
+      {
+        type: "h2",
+        text: "A worked example with made-up numbers",
+      },
+      {
+        type: "p",
+        text: "Illustration only, not real store results. A product sells for 300 EGP and costs 150 including packaging. Offering two for 540 EGP instead of 600 earns 240 per order against 150 for a single item, so 90 more if ads and shipping do not change. But if half of buyers would have paid full price for two anyway, the offer costs you 60 on them, so measure the real result.",
+      },
+      {
+        type: "h2",
+        text: "Track results after delivery",
+      },
+      {
+        type: "p",
+        text: "After two weeks compare average order value, items per order and delivery rate, since larger orders cost more when returned. Confirm big orders on WhatsApp before shipping. On Matgarko, coupons and discounts and delivery area prices are available on every plan, and you can see each order's source and your delivery rate in the dashboard. The Starter plan has no monthly subscription and costs 3 EGP per order.",
+      },
+      {
+        type: "callout",
+        text: "Tip: change one thing at a time, either the offer or the free-shipping threshold, and leave it at least a week before judging it.",
+      },
+      {
+        type: "h2",
+        text: "Summary",
+      },
+      {
+        type: "p",
+        text: "Start from your margin, keep the offer simple, set the free-shipping threshold near your average order, show it on the page, cart and WhatsApp confirmation, and compare results after delivery. Test one offer for two weeks, then let the numbers decide.",
+      },
+    ],
+  },
 ];
 
 export const englishSeoPages: Record<string, EnglishSeoEntry> = {
@@ -1259,6 +1342,13 @@ export const englishSeoPages: Record<string, EnglishSeoEntry> = {
     keywords: ["profit per order", "cash on delivery profit", "calculate ecommerce profit Egypt"],
     type: "article",
   },
+  "/en/blog/bundle-offers-free-shipping-increase-order-value-egypt": {
+    title: "Buy 2 offers and free shipping to raise order value | Matgarko",
+    description:
+      "Raise order value with buy-2-and-save offers and free shipping on cash on delivery: check your margin, set a free-shipping threshold, and track results.",
+    keywords: ["buy 2 save offer", "free shipping threshold", "increase average order value Egypt"],
+    type: "article",
+  },
   "/en/compare": {
     title: "Compare ecommerce platforms for Egypt and MENA | Matgarko",
     description:
@@ -1320,6 +1410,7 @@ export const englishOrderedPaths = [
   "/en/blog/confirm-orders-whatsapp-before-shipping",
   "/en/blog/facebook-ads-landing-page-egypt",
   "/en/blog/calculate-real-profit-per-order-cod-egypt",
+  "/en/blog/bundle-offers-free-shipping-increase-order-value-egypt",
   "/en/compare",
   "/en/compare/easyorders",
   "/en/compare/shopify",

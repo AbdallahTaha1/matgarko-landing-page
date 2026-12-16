@@ -278,6 +278,14 @@ export const seoPages: Record<string, SeoPage> = {
     keywords: ["حساب ربح الطلب", "ربح الدفع عند الاستلام", "حساب الربح الحقيقي متجر إلكتروني مصر"],
     type: "article",
   },
+  "/blog/bundle-offers-free-shipping-increase-order-value-egypt": {
+    path: "/blog/bundle-offers-free-shipping-increase-order-value-egypt",
+    title: "عروض اشتري 2 ووفّر والشحن المجاني لرفع قيمة الطلب | متجركو",
+    description:
+      "إزاي ترفع قيمة الطلب بعروض «اشتري 2 ووفّر» والشحن المجاني في الدفع عند الاستلام: احسب هامشك، حدّد حد الشحن المجاني، وتابع أثر العرض على ربحك.",
+    keywords: ["عروض اشتري 2 ووفر", "شحن مجاني", "رفع قيمة الطلب", "زيادة متوسط الطلب متجر إلكتروني مصر"],
+    type: "article",
+  },
   // Compare / competitor pages
   "/compare": {
     path: "/compare",
@@ -477,6 +485,7 @@ const arabicOrderedSeoPages = [
   seoPages["/blog/confirm-orders-whatsapp-before-shipping"],
   seoPages["/blog/facebook-ads-landing-page-egypt"],
   seoPages["/blog/calculate-real-profit-per-order-cod-egypt"],
+  seoPages["/blog/bundle-offers-free-shipping-increase-order-value-egypt"],
   seoPages["/learn"],
   ...learnGuides.map((guide) => seoPages[`/learn/${guide.slug}`]),
   // Compare pages
