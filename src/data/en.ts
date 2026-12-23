@@ -1162,6 +1162,101 @@ export const englishBlogArticles: BlogArticle[] = [
       },
     ],
   },
+  {
+    slug: "recover-abandoned-checkouts-cod-egypt",
+    title: "Win back customers who did not finish the order",
+    description:
+      "Win back customers who started an order but did not finish on cash on delivery: find why they leave, message them politely on WhatsApp, and measure honestly.",
+    category: "Beginner guide",
+    readingTime: "6 min read",
+    publishDate: "2026-12-23",
+    content: [
+      {
+        type: "p",
+        text: "Many merchants only look at the orders that arrived. They rarely ask about the visitors who opened the order form, started typing, and left. That customer was close to buying, and you already paid for the ad that brought them. This article covers why orders go unfinished, how to reach out politely, and how to check that the effort works.",
+      },
+      {
+        type: "h2",
+        text: "What is an abandoned checkout?",
+      },
+      {
+        type: "p",
+        text: "It is a visitor who opened a product page or order form and started entering a name or number but never pressed confirm. On cash on delivery there is no card to enter, so the reason is usually hesitation, distraction, or an unanswered question rather than a technical problem.",
+      },
+      {
+        type: "h2",
+        text: "Why customers leave",
+      },
+      {
+        type: "p",
+        text: "No single number fits every store, so treat these as possibilities to check on your own store:",
+      },
+      {
+        type: "ul",
+        items: ["The total with shipping appeared late or was unclear", "The form is long and asks for too much on a phone", "The customer needed to ask about size, material, or delivery time", "The page loads slowly on a weak connection", "The ad promised one thing and the page said another", "The customer got distracted and meant to finish later"],
+      },
+      {
+        type: "h2",
+        text: "Know who left before you reach out",
+      },
+      {
+        type: "p",
+        text: "You cannot follow up with someone you cannot see. Matgarko has an Abandoned checkouts view that shows who typed a number and left, with a ready text you can send on WhatsApp so a lost visit can become an order. Focus on entries that have contact details.",
+      },
+      {
+        type: "h2",
+        text: "Send a short, polite message",
+      },
+      {
+        type: "p",
+        text: "Tone matters. The message is help, not pressure. Use your name and store name, mention the product, and offer help:",
+      },
+      {
+        type: "ol",
+        items: ["Greet and introduce yourself and your store", "Mention the product they were ordering", "Offer help with size or delivery questions", "State the next step: send the address and you will register the order"],
+      },
+      {
+        type: "p",
+        text: "Do not send the identical text to everyone; at least change the product name. One or two spaced messages are enough. If the customer does not reply, respect that.",
+      },
+      {
+        type: "h2",
+        text: "Pick a sensible time",
+      },
+      {
+        type: "p",
+        text: "A message a few hours after leaving works better than one a week later, because the product is still fresh. Avoid late-night messages. Try different times and record which gets more replies instead of assuming.",
+      },
+      {
+        type: "h2",
+        text: "Fix the cause, not just the customer",
+      },
+      {
+        type: "p",
+        text: "If many people ask the same question, answer it on the page. Shorten the form, show the total with shipping before the button, and check mobile speed. One page fix helps every future visitor; a message helps one.",
+      },
+      {
+        type: "h2",
+        text: "Measure honestly",
+      },
+      {
+        type: "p",
+        text: "Keep a simple two-week table: how many you messaged, how many replied, how many became orders, and how many of those were delivered. Delivered is what matters, since a registered order that comes back is not a win. Confirm these orders on WhatsApp before shipping like any other.",
+      },
+      {
+        type: "callout",
+        text: "Tip: before sending, ask yourself whether you would read this message as help or as pressure. If it feels like pressure, shorten it and offer help instead.",
+      },
+      {
+        type: "h2",
+        text: "Summary",
+      },
+      {
+        type: "p",
+        text: "A customer who left mid-order is not a final loss. Find out who they are, send a polite message that offers help, fix the cause of hesitation on the page, and judge the effort by delivered orders. Try it for two weeks on one product and continue if the numbers support it.",
+      },
+    ],
+  },
 ];
 
 export const englishSeoPages: Record<string, EnglishSeoEntry> = {
@@ -1349,6 +1444,13 @@ export const englishSeoPages: Record<string, EnglishSeoEntry> = {
     keywords: ["buy 2 save offer", "free shipping threshold", "increase average order value Egypt"],
     type: "article",
   },
+  "/en/blog/recover-abandoned-checkouts-cod-egypt": {
+    title: "Win back customers who left mid-order | Matgarko",
+    description:
+      "Win back customers who started an order but did not finish on cash on delivery: find why they leave, message them politely on WhatsApp, and measure honestly.",
+    keywords: ["abandoned checkout", "recover abandoned orders", "WhatsApp follow-up Egypt"],
+    type: "article",
+  },
   "/en/compare": {
     title: "Compare ecommerce platforms for Egypt and MENA | Matgarko",
     description:
@@ -1411,6 +1513,7 @@ export const englishOrderedPaths = [
   "/en/blog/facebook-ads-landing-page-egypt",
   "/en/blog/calculate-real-profit-per-order-cod-egypt",
   "/en/blog/bundle-offers-free-shipping-increase-order-value-egypt",
+  "/en/blog/recover-abandoned-checkouts-cod-egypt",
   "/en/compare",
   "/en/compare/easyorders",
   "/en/compare/shopify",

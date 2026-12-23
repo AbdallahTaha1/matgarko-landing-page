@@ -286,6 +286,14 @@ export const seoPages: Record<string, SeoPage> = {
     keywords: ["عروض اشتري 2 ووفر", "شحن مجاني", "رفع قيمة الطلب", "زيادة متوسط الطلب متجر إلكتروني مصر"],
     type: "article",
   },
+  "/blog/recover-abandoned-checkouts-cod-egypt": {
+    path: "/blog/recover-abandoned-checkouts-cod-egypt",
+    title: "ترجيع العملاء اللي مكملوش الطلب على واتساب | متجركو",
+    description:
+      "إزاي ترجّع العملاء اللي بدأوا الطلب ومكملوش في الدفع عند الاستلام: اعرف أسباب الترك، راسلهم على واتساب برسالة مهذبة، وقِس النتيجة بصدق.",
+    keywords: ["الطلبات غير المكتملة", "ترجيع العملاء المتركين", "رسائل واتساب للعملاء", "الدفع عند الاستلام مصر"],
+    type: "article",
+  },
   // Compare / competitor pages
   "/compare": {
     path: "/compare",
@@ -486,6 +494,7 @@ const arabicOrderedSeoPages = [
   seoPages["/blog/facebook-ads-landing-page-egypt"],
   seoPages["/blog/calculate-real-profit-per-order-cod-egypt"],
   seoPages["/blog/bundle-offers-free-shipping-increase-order-value-egypt"],
+  seoPages["/blog/recover-abandoned-checkouts-cod-egypt"],
   seoPages["/learn"],
   ...learnGuides.map((guide) => seoPages[`/learn/${guide.slug}`]),
   // Compare pages
