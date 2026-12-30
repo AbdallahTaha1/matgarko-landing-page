@@ -294,6 +294,14 @@ export const seoPages: Record<string, SeoPage> = {
     keywords: ["الطلبات غير المكتملة", "ترجيع العملاء المتركين", "رسائل واتساب للعملاء", "الدفع عند الاستلام مصر"],
     type: "article",
   },
+  "/blog/product-photos-with-phone-online-store-egypt": {
+    path: "/blog/product-photos-with-phone-online-store-egypt",
+    title: "تصوير المنتجات بالموبايل لمتجر أونلاين | متجركو",
+    description:
+      "إزاي تصوّر منتجاتك بالموبايل لمتجرك الأونلاين: ضوء النهار، خلفية نظيفة، الزوايا المطلوبة، تجهيز الصور ورفعها، من غير كاميرا ولا استوديو.",
+    keywords: ["تصوير المنتجات بالموبايل", "صور منتجات متجر إلكتروني", "تصوير منتجات للبيع أونلاين", "متجر إلكتروني مصر"],
+    type: "article",
+  },
   // Compare / competitor pages
   "/compare": {
     path: "/compare",
@@ -495,6 +503,7 @@ const arabicOrderedSeoPages = [
   seoPages["/blog/calculate-real-profit-per-order-cod-egypt"],
   seoPages["/blog/bundle-offers-free-shipping-increase-order-value-egypt"],
   seoPages["/blog/recover-abandoned-checkouts-cod-egypt"],
+  seoPages["/blog/product-photos-with-phone-online-store-egypt"],
   seoPages["/learn"],
   ...learnGuides.map((guide) => seoPages[`/learn/${guide.slug}`]),
   // Compare pages

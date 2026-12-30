@@ -1257,6 +1257,31 @@ export const englishBlogArticles: BlogArticle[] = [
       },
     ],
   },
+  {
+    slug: "product-photos-with-phone-online-store-egypt",
+    title: "Photograph your products with a phone for your online store",
+    description:
+      "Photograph products with your phone for your online store: daylight, a clean background, the angles to cover, and how to prepare and upload photos.",
+    category: "Beginner guide",
+    readingTime: "6 min read",
+    publishDate: "2026-12-30",
+    content: [
+      { type: "p", text: "On cash on delivery the customer cannot touch the product before ordering, so the photo does the convincing. You do not need an expensive camera or a studio: an ordinary phone and a little setup give clear, honest photos." },
+      { type: "h2", text: "Set up light and background" },
+      { type: "ul", items: ["Place the product near a window so light comes from the side", "Skip the flash, which creates glare and harsh shadows", "Bounce light back with a white sheet or card opposite the window", "Use a plain background such as white paper, a plain cloth, or a clean table, and wipe dust off the product first"] },
+      { type: "h2", text: "Shots every product needs" },
+      { type: "ol", items: ["A clear front shot on a clean background as the main photo", "A side, back, or top shot depending on the product", "A close-up of material, stitching, or texture", "A size shot with the product in your hand or next to a familiar object", "The product in use, if it helps the customer picture it", "Available sizes or colors side by side"] },
+      { type: "h2", text: "Phone tips and light editing" },
+      { type: "p", text: "Clean the lens, hold the phone steady by resting your elbows or using a simple stand, turn on the grid, and move closer instead of zooming. Edit lightly: crop to the product, raise brightness a little, and match the real color. Do not over-filter or change the product color, because a customer who receives something different from the photo often refuses it and you bear the shipping and return." },
+      { type: "h2", text: "Upload to your store" },
+      { type: "p", text: "In Matgarko you add a product with its photos and price from the dashboard or the merchant Android app, so you can shoot and upload from the same phone. You can also import up to 500 products from an Excel file. Put the clearest photo first." },
+      { type: "callout", text: "Tip: after publishing, open your store on another phone as a customer and compare the photos with the product in your hand. If color or size looks different, reshoot before paying for ads." },
+      { type: "h2", text: "Common mistakes" },
+      { type: "ul", items: ["Shooting in weak light or with flash", "A cluttered background", "Only one photo per product", "Filters that change the product color", "Photos that do not match the actual product", "A dirty lens and shaky shots"] },
+      { type: "h2", text: "Summary" },
+      { type: "p", text: "Clear, honest photos sell more and bring fewer returns. Use daylight and a clean background, cover several angles, and edit lightly without changing the truth. Try it on one product today and compare with the old photo." },
+    ],
+  },
 ];
 
 export const englishSeoPages: Record<string, EnglishSeoEntry> = {
@@ -1451,6 +1476,13 @@ export const englishSeoPages: Record<string, EnglishSeoEntry> = {
     keywords: ["abandoned checkout", "recover abandoned orders", "WhatsApp follow-up Egypt"],
     type: "article",
   },
+  "/en/blog/product-photos-with-phone-online-store-egypt": {
+    title: "Photograph products with a phone for your store | Matgarko",
+    description:
+      "Photograph products with your phone for your online store: daylight, a clean background, the angles to cover, and how to prepare and upload photos.",
+    keywords: ["product photography phone", "online store product photos", "ecommerce photos Egypt"],
+    type: "article",
+  },
   "/en/compare": {
     title: "Compare ecommerce platforms for Egypt and MENA | Matgarko",
     description:
@@ -1514,6 +1546,7 @@ export const englishOrderedPaths = [
   "/en/blog/calculate-real-profit-per-order-cod-egypt",
   "/en/blog/bundle-offers-free-shipping-increase-order-value-egypt",
   "/en/blog/recover-abandoned-checkouts-cod-egypt",
+  "/en/blog/product-photos-with-phone-online-store-egypt",
   "/en/compare",
   "/en/compare/easyorders",
   "/en/compare/shopify",
