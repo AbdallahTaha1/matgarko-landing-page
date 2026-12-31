@@ -76,7 +76,7 @@ function PlanCards({ country }: { country: Country }) {
         <p className="mt-1 text-sm text-gray-600">بدون اشتراك شهري</p>
         <p className="mt-4 text-3xl font-extrabold text-gray-950 num" dir="ltr">{usd(ABROAD_PER_ORDER_USD)}</p>
         <p className="mt-1 text-sm font-semibold text-emerald-800">على الطلب · حوالي {localMoney(country, ABROAD_PER_ORDER_USD)}</p>
-        <p className="mt-3 text-sm leading-6 text-gray-600">الطلبات الوهمية والطلبات التي تسجلها بنفسك لا تُحتسب.</p>
+        <p className="mt-3 text-sm leading-6 text-gray-600">أول 20 طلباً مجاناً. الطلبات الوهمية والطلبات التي تسجلها بنفسك لا تُحتسب.</p>
         <a href={countryPath(country, "/register")} className="btn btn-primary mt-5 w-full">ابدأ مجاناً</a>
       </article>
       <article className="card p-5 sm:p-6">
@@ -163,7 +163,7 @@ export function CountryHomePage({ country }: { country: Country }) {
         <div className="container-x">
           <div className="max-w-2xl">
             <h2 id="country-pricing-title" className="section-title">سعر ثابت وواضح</h2>
-            <p className="section-lead mt-3">الفاتورة شهرية بالدولار، وتظهر بجانبها القيمة ب{country.currencyName}.</p>
+            <p className="section-lead mt-3">الأسعار بالدولار، وتظهر بجانبها القيمة التقريبية ب{country.currencyName}.</p>
           </div>
           <div className="mt-8"><PlanCards country={country} /></div>
         </div>
@@ -206,7 +206,7 @@ export function CountryPricingPage({ country }: { country: Country }) {
                 <li className="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />كل طلب يدخل متجرك في الشهر، أياً كانت قيمته وحتى لو أُلغي أو رُفض استلامه.</li>
                 <li className="flex gap-2"><Ban className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />لا يُحتسب الطلب الوهمي: طلب علّم عليه الدرع لحظة إنشائه (رقم مكرر أو طلبات كثيرة من نفس الرقم) ثم ألغيته.</li>
                 <li className="flex gap-2"><Ban className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />لا تُحتسب الطلبات التي تسجلها بنفسك من واتساب أو الهاتف.</li>
-                <li className="flex gap-2"><Wallet className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />تصلك فاتورة شهرية بالدولار، وطريقة الدفع مكتوبة فيها.</li>
+                <li className="flex gap-2"><Wallet className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />أول 20 طلباً مجاناً. الأسعار بالدولار وتُخصم من رصيدك في متجركو، والمبلغ بعملتك تقريبي.</li>
               </ul>
             </article>
             <article className="card overflow-hidden">
@@ -299,7 +299,7 @@ export function CountryCodPage({ country }: { country: Country }) {
             <article className="card p-5 sm:p-6">
               <h2 className="text-lg font-extrabold text-gray-950 font-heading">الطلب الوهمي مجاناً</h2>
               <p className="mt-3 text-sm leading-7 text-gray-600">
-                باقة البداية {perOrderText(country)} على الطلب. الطلب الذي علّم عليه الدرع بأنه مكرر أو من رقم طلب كثيراً، ثم ألغيته، لا يدخل الفاتورة. التنبيه يضعه النظام لحظة الطلب، فلا يتغير بعد ذلك.
+                باقة البداية {perOrderText(country)} على الطلب. الطلب الذي علّم عليه الدرع بأنه مكرر أو من رقم طلب كثيراً، ثم ألغيته، لا يُحتسب. التنبيه يضعه النظام لحظة الطلب، فلا يتغير بعد ذلك.
               </p>
             </article>
           </div>

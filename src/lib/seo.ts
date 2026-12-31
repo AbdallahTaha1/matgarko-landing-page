@@ -1123,7 +1123,7 @@ Official website: ${SITE_URL}/
 Languages: Arabic and English
 Markets: Egypt (main site), Saudi Arabia, United Arab Emirates, Kuwait, Qatar, Oman and Bahrain (country versions), and stores in every other Arab country
 Pricing in Egypt: ${pricingSummary("en")}
-Pricing outside Egypt (billed in US dollars): Starter $${ABROAD_PER_ORDER_USD} per order with no monthly fee; Pro $${ABROAD_PRO_MONTHLY_USD} per month with no per-order fee. Fake orders flagged by the fake-order shield and then canceled are not billed, nor are orders the merchant records by hand.
+Pricing outside Egypt (billed in US dollars): Starter $${ABROAD_PER_ORDER_USD} per order with no monthly fee and the first 20 orders free; Pro $${ABROAD_PRO_MONTHLY_USD} per month with no per-order fee. Fake orders flagged by the fake-order shield and then canceled are not billed, nor are orders the merchant records by hand.
 Mobile app availability: ${positioning.en.appNotice}
 Contact: ${CONTACT_EMAIL}, ${WHATSAPP_URL}
 

@@ -51,7 +51,7 @@ export function countryFaqs(country: Country): CountryFaq[] {
     },
     {
       question: `كم تكلفة متجركو ${country.inName}؟`,
-      answer: `باقة البداية بدون اشتراك شهري، و${perOrderText(country)} على كل طلب. باقة احترافي ${proText(country)} بدون رسوم على الطلب، وتكون أوفر من ${ABROAD_PRO_BREAKEVEN} طلب شهرياً. الفاتورة شهرية بالدولار.`,
+      answer: `باقة البداية بدون اشتراك شهري، و${perOrderText(country)} على كل طلب، وأول 20 طلباً مجاناً. باقة احترافي ${proText(country)} بدون رسوم على الطلب، وتكون أوفر من ${ABROAD_PRO_BREAKEVEN} طلب شهرياً. الأسعار بالدولار، والمبلغ بعملتك تقريبي.`,
     },
     {
       question: "هل تُحتسب الطلبات الوهمية؟",
